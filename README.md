@@ -16,6 +16,18 @@ and its Chapter 2 setup steps bring them straight back into this same repo.
   published dataset from chart to interactive map to dashboard to forecast
   to a responsible AI-governed analytic hub.
 
+## Download as PDF
+
+The site has a **PDF** menu in the top bar with three downloads: the full course, Track 1 only,
+and Track 2 only. The files live in `docs/pdf/` and are served with the site. They show Python
+and R code side by side and leave out the navigation. Browser printing (Ctrl/Cmd+P) uses the same
+print layout. After you change the site, rebuild the PDFs and commit them:
+
+```bash
+pip install playwright && playwright install chromium
+python3 build_pdfs.py
+```
+
 ## AI-augmented statistical productivity
 
 Both tracks include an AI-augmented layer: workflow diagrams, prompt templates, hands-on challenges

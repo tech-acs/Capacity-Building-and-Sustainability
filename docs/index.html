@@ -541,6 +541,65 @@ footer.site a{color:var(--ink-soft);}
 .badge{
   font-size:.72rem; border:1px solid var(--line); border-radius:20px; padding:.25rem .7rem; color:var(--ink-soft);
 }
+
+/* ---- PDF download menu ---- */
+.pdf-menu{position:relative; flex:none;}
+.pdf-btn{
+  border:1px solid var(--line); background:var(--surface); color:var(--ink); height:36px; padding:0 .75rem;
+  border-radius:8px; cursor:pointer; display:inline-flex; align-items:center; gap:.4rem;
+  font-size:.82rem; font-weight:600;
+}
+.pdf-btn svg{width:15px; height:15px;}
+.pdf-pop{
+  position:absolute; right:0; top:calc(100% + 8px); min-width:250px; z-index:80;
+  background:var(--surface); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow);
+  padding:.4rem; display:none;
+}
+.pdf-menu.open .pdf-pop{display:block;}
+.pdf-pop a{
+  display:flex; justify-content:space-between; gap:1rem; padding:.55rem .7rem; border-radius:7px;
+  color:var(--ink); text-decoration:none; font-size:.86rem;
+}
+.pdf-pop a:hover{background:var(--surface-sunken);}
+.pdf-pop a small{color:var(--ink-faint);}
+.hero-dl{margin:1.4rem 0 0; font-size:.9rem; color:var(--ink-soft);}
+.hero-dl a{color:var(--accent); font-weight:600;}
+@media (max-width:700px){ .pdf-btn span{display:none;} .pdf-btn{padding:0 .6rem;} }
+
+/* ---- print / PDF ---- */
+@media print{
+  @page{ size:A4; margin:16mm 14mm 18mm; }
+  *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  html{ font-size:10.5pt; }
+  body{ background:#fff !important; }
+  .topbar, .sidebar, .scrim, .skip-link, .progress, .tab-btn, .codeblock-head, .pdf-menu, .hero-dl{ display:none !important; }
+  .shell{ display:block !important; min-height:0; }
+  main{ padding:0 !important; }
+  .container, .container-wide{ max-width:none; padding:0 !important; }
+  .chapter{ break-before:page; padding-top:0; }
+  .hero{ break-before:page; }
+  .chapter:first-of-type{ break-before:auto; }
+  h2, h3, h4, h5{ break-after:avoid; }
+  figure, .diagram-wrap, svg, tr, .callout, .kv, .objective{ break-inside:avoid; }
+  thead{ display:table-header-group; }
+  .tablewrap, .diagram-wrap, .chart-wrap{ overflow:visible; }
+  .diagram-wrap svg, .diagram-wrap svg.fig-diagram, .chart-wrap svg.fig-chart{ min-width:0 !important; width:100% !important; max-width:100% !important; height:auto; }
+  a{ color:inherit; text-decoration:none; }
+  .codeblock{ break-inside:auto; box-shadow:none; }
+  .codepanel{ display:block !important; overflow:visible; padding:.6rem .8rem; }
+  .codepanel code{ white-space:pre-wrap; word-break:break-word; font-size:.7rem; }
+  .codepanel[id$="-py"]::before, .codepanel[id$="-r"]::before{
+    display:block; font-family:"JetBrains Mono",monospace; font-size:.66rem; font-weight:700;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.35rem;
+  }
+  .codepanel[id$="-py"]::before{ content:"Python"; }
+  .codepanel[id$="-r"]::before{ content:"R"; }
+  .track-panel[hidden]{ display:none; }
+  html.pdf-track1 #track-panel-track1, html.pdf-track2 #track-panel-track2{ display:block !important; }
+  html.pdf-track1 #track-panel-track2, html.pdf-track2 #track-panel-track1{ display:none !important; }
+  html.pdf-all .track-panel{ display:block !important; }
+  html.pdf-all #track-panel-track1{ break-before:page; }
+}
 </style>
 
 <div class="shell" id="shell">
@@ -567,6 +626,16 @@ footer.site a{color:var(--ink-soft);}
       <input id="navFilter" type="search" placeholder="Filter chapters, modules, tools..." autocomplete="off">
     </div>
     <span class="topbar-spacer"></span>
+    <div class="pdf-menu" id="pdfMenu">
+      <button class="pdf-btn" id="pdfBtn" aria-haspopup="true" aria-expanded="false" aria-label="Download the course as PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>PDF</span>
+      </button>
+      <div class="pdf-pop" id="pdfPop" role="menu">
+        <a href="pdf/full-course.pdf" download role="menuitem">Full course <small>Tracks 1 and 2</small></a>
+        <a href="pdf/track-1-data-integration.pdf" download role="menuitem">Track 1 <small>Data integration</small></a>
+        <a href="pdf/track-2-visualization-analytic-hubs.pdf" download role="menuitem">Track 2 <small>Visualization and hubs</small></a>
+      </div>
+    </div>
     <a class="theme-toggle" href="#" data-repo-link target="_blank" rel="noopener" aria-label="Open the GitHub repository">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.41-5.26 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .3.2.66.79.55A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
     </a>
@@ -600,6 +669,7 @@ footer.site a{color:var(--ink-soft);}
           one, and a single Rwanda-shaped regional dataset. That dataset is a clearly labelled synthetic stand-in
           for NISR household-survey data joined to HDX administrative boundaries. It runs from Module 1 to the
           capstone, and the site shows step by step how to swap in the real files.</p>
+        <p class="hero-dl">Download this track as a PDF: <a href="pdf/track-2-visualization-analytic-hubs.pdf" download>Track 2</a> &middot; <a href="pdf/full-course.pdf" download>full course (Tracks 1 and 2)</a></p>
         <div class="hero-stats">
           <div class="stat"><b>9</b><span>Weeks</span></div>
           <div class="stat"><b>10</b><span>Modules</span></div>
@@ -1099,6 +1169,7 @@ footer.site a{color:var(--ink-soft);}
         <p class="lede">The Track 1 curriculum, rebuilt as a working site: ten modules, Python and R code in every
           one, and a real, reproducible pipeline. It ingests three messy partner-style sources and publishes
           the exact dataset Track 2 reads, so the handoff is proven rather than just described.</p>
+        <p class="hero-dl">Download this track as a PDF: <a href="pdf/track-1-data-integration.pdf" download>Track 1</a> &middot; <a href="pdf/full-course.pdf" download>full course (Tracks 1 and 2)</a></p>
         <div class="hero-stats">
           <div class="stat"><b>10</b><span>Weeks</span></div>
           <div class="stat"><b>10</b><span>Modules</span></div>
@@ -1630,7 +1701,7 @@ lab <- read_s("Labour") |>
  }},
  8:{ figs:[], ai:{
    title:"Automated quality assurance: outliers, imputation, consistency",
-   text:"The program names four automated checks: pattern-based outlier detection, range and constraint validation, imputation-strategy selection and cross-field consistency. This exercise puts two outlier detectors side by side on data with three planted anomalies, then keeps every flagged value visible instead of silently dropping it.",
+   text:"Four automated checks matter most: pattern-based outlier detection, range and constraint validation, imputation-strategy selection and cross-field consistency. This exercise puts two outlier detectors side by side on data with three planted anomalies, then keeps every flagged value visible instead of silently dropping it.",
    figs:[["outliers","Annual district unemployment (synthetic), with three anomalies planted. The global IQR fence (lower fence below zero, so it cannot see a too-low value) caught 2 of 3; a per-district robust z-score caught all 3 but also flagged 1 ordinary swing. Neither is 'right': both go to a reviewer.","chart"]],
    code:{
 python:
@@ -1673,7 +1744,7 @@ reg |> summarise(iqr_flagged = sum(iqr_flag), iqr_planted = sum(iqr_flag & plant
  }},
  10:{ ai:{
    title:"The ethical framework at the integration stage",
-   text:"The program's six-principle ethical framework (Appendix B) maps directly onto controls in a pipeline: a named reviewer for every AI-generated script, a prompt log, coverage checks for bias, schema-only prompts for privacy, version control for reproducibility and the same NQAF validation for AI-assisted code as for hand-written code. Add one line per principle to your governance note.",
+   text:"The six-principle ethical framework (Appendix B) maps directly onto controls in a pipeline: a named reviewer for every AI-generated script, a prompt log, coverage checks for bias, schema-only prompts for privacy, version control for reproducibility and the same NQAF validation for AI-assisted code as for hand-written code. Add one line per principle to your governance note.",
    guard:"This note is an input to the Track 2 Module 9 Ethical Impact Assessment."
  }}
 },
@@ -1689,7 +1760,7 @@ t2:{
  3:{ figs:[["province_trend","Existing exercise, now charted: provincial monthly means, with direct labels instead of a legend and a different dash pattern per line so the chart works without colour. Synthetic data.","chart"]] },
  5:{ ai:{
    title:"Prompt-to-Dashboard",
-   text:"Participants receive a cleaned national-indicators dataset and, using only natural-language prompts, produce five insights, three visualizations, a dashboard layout and an executive summary. The workflow below is Fig. 3 of the program. The charts that follow are what a good result looks like, computed locally so every number an assistant claims can be checked.",
+   text:"Participants receive a cleaned national-indicators dataset and, using only natural-language prompts, produce five insights, three visualizations, a dashboard layout and an executive summary. The charts that follow are what a good result looks like, computed locally so every number an assistant claims can be checked.",
    figs:[["fig3","AI-augmented exploratory analysis: plain-language questions and clean data sources feed an AI analysis engine; outputs are insights, interactive visualizations, dashboards and an executive summary. Illustrative.","diagram"],
          ["trend","Quarterly national indicators 2012 to 2025 (synthetic). The shaded 2020 shock is a planted structural break: a good prompt asks about it.","chart"],
          ["corr","Pearson correlations among the five indicators. GDP growth correlates most with exports growth (r = 0.41); school enrolment is only r = 0.12, so a headline 'education drives growth' would be unsupported here.","chart"]],
@@ -1700,7 +1771,7 @@ t2:{
  }},
  6:{ ai:{
    title:"Natural-language querying, safely",
-   text:"The program's data-privacy principle, never input sensitive personal data into public AI systems, is this module's schema-only / local-execution / summary-only pattern written as code. Two additions: keep every prompt as a versioned file with the model name, date and reviewer, and in multi-step conversations re-send the schema and the previous <em>aggregate</em>, never the rows.",
+   text:"The data-privacy principle, never input sensitive personal data into public AI systems, is this module's schema-only / local-execution / summary-only pattern written as code. Two additions: keep every prompt as a versioned file with the model name, date and reviewer, and in multi-step conversations re-send the schema and the previous <em>aggregate</em>, never the rows.",
    guard:"Seed any stochastic step and record the seed with the prompt."
  }},
  7:{ figs:[], ai:{
@@ -1740,7 +1811,7 @@ mean(test >= fc$lower & test <= fc$upper)       # hold-out inside the 90% interv
  }},
  8:{ ai:{
    title:"Model comparison, explanation and the 60-minute policy brief",
-   text:"Two program modules meet here. First, predictive modelling: frame the question, compare algorithms, validate and explain. Second, policy communication: turn the technical output into briefs for different audiences. The honest finding in this synthetic data is that fancy models barely beat a mean baseline, which is exactly the kind of result that must reach the minister in plain words.",
+   text:"Two topics meet here. First, predictive modelling: frame the question, compare algorithms, validate and explain. Second, policy communication: turn the technical output into briefs for different audiences. The honest finding in this synthetic data is that fancy models barely beat a mean baseline, which is exactly the kind of result that must reach the minister in plain words.",
    figs:[["fig4","AI-assisted predictive modelling: seven steps from problem framing to monitoring, with the statistician guiding each one. Illustrative.","diagram"],
          ["model_rmse","Predicting GDP growth (synthetic): trained on 2012 to 2021, tested on 2022 to 2025. Gradient boosting (RMSE 1.76) edges the mean baseline (1.87); linear regression (1.91) and random forest (1.88) do not. On small, noisy series, expect this.","chart"],
          ["model_imp","Permutation importance for the random forest: only exports growth matters (0.22); everything else is at or near zero. 'Explainable' here means telling the reader which input moves the prediction and by how much.","chart"],
@@ -1752,13 +1823,13 @@ mean(test >= fc$lower & test <= fc$upper)       # hold-out inside the 90% interv
  }},
  9:{ ai:{
    title:"The ethical framework as an assessment checklist",
-   text:"The program's six principles (human oversight, transparency, bias mitigation, data privacy, reproducibility, quality standards; Appendix B) make a compact checklist to run alongside the UN/UNESCO frameworks. For each, name the control in your own hub and the person accountable.",
+   text:"The six principles (human oversight, transparency, bias mitigation, data privacy, reproducibility, quality standards; Appendix B) make a compact checklist to run alongside the UN/UNESCO frameworks. For each, name the control in your own hub and the person accountable.",
    guard:"Cite the controls in the Ethical Impact Assessment worksheet."
  }},
  10:{ figs:[["fairness","Existing exercise, now charted: accuracy and positive-prediction rate by province on the hold-out set. Western has only 4 hold-out rows (50% accuracy), so its gap is mostly noise; the chart shows n under each bar so the audit says so.","chart"]],
    ai:{
    title:"Bias detection, with group sizes in view",
-   text:"The program's bias prompt asks for proxy variables, fairness metrics, code and mitigations. The useful discipline here is reporting group sizes next to every metric: with about 60 hold-out rows, five provinces share a handful of cases each, and differences of 10 to 20 points are often noise.",
+   text:"The bias prompt asks for proxy variables, fairness metrics, code and mitigations. The useful discipline here is reporting group sizes next to every metric: with about 60 hold-out rows, five provinces share a handful of cases each, and differences of 10 to 20 points are often noise.",
    prompt:["Bias detection template (adapted)","Please analyze this predictive model for potential demographic or geographic bias. The model predicts [outcome] using these features: [list features]; group sizes are [n per group]. Specifically:\n1. Identify any proxy variables that might correlate with protected attributes\n2. Suggest fairness metrics appropriate for this use case, and say what sample size each needs\n3. Provide code to calculate these metrics with confidence intervals\n4. Recommend mitigation strategies if bias is detected\nConsider the policy implications of any identified bias, including the risk of acting on noise."],
    guard:"Disaggregated results can themselves expose small groups: apply the small-cell rules from Module 4."
  }}
@@ -1786,13 +1857,13 @@ function tableHTML(head, rows){
 function aiOverviewHTML(track){
   var h = '<p class="prose">This track includes an AI-augmented layer. Its premise: AI is a productivity multiplier for statisticians, not a replacement for statistical expertise. Each module it touches carries a violet <strong>AI-augmented lens</strong> panel with a workflow figure, a prompt template, a worked exercise and a guard rail. The exercise data are synthetic and clearly labelled.</p>';
   if(track === "t1"){
-    h += figHTML("fig1","Traditional versus AI-augmented workflow (after Fig. 1 of the program). Durations are the program's own illustrative claims (4 to 8 days against 4 to 8 hours); they are not measurements. Track 1 covers the first stage, data preparation, in depth.","diagram");
+    h += figHTML("fig1","Traditional versus AI-augmented workflow. Durations are illustrative (4 to 8 days against 4 to 8 hours); they are not measurements. Track 1 covers the first stage, data preparation, in depth.","diagram");
   } else {
     h += figHTML("fig6","The complete AI-augmented workflow (after Fig. 6), annotated with the course modules that cover each stage. Stage 1 is Track 1's territory; this track takes over from clean, standardized data.","diagram");
-    h += figHTML("time_savings","Illustrative time per statistical project, in days (after Fig. 7 of the program). The source figure clips the traditional total at its axis maximum of 12; here it is recomputed as the sum of its stages (5 + 3 + 8 + 2 = 18 days against 3.5, about a 5-fold reduction). The program's Fig. 1 gives a different 4 to 8 day range, so treat all of these as planning illustrations and measure your own with the 30/60/90-day evaluation in Appendix B.","chart");
+    h += figHTML("time_savings","Illustrative time per statistical project, in days. The traditional total is the sum of its stages (5 + 3 + 8 + 2 = 18 days against 3.5, about a 5-fold reduction). The workflow figure above gives a different 4 to 8 day range, so treat both as planning illustrations and measure your own with the 30/60/90-day evaluation in Appendix B.","chart");
     h += '<h4 style="margin:1.4rem 0 .4rem; font-size:1rem;">Traditional versus AI-augmented approaches</h4>' + tableHTML(["Workflow stage","Traditional","AI-augmented"], ECA_TABLE1);
   }
-  h += '<h4 style="margin:1.4rem 0 .4rem; font-size:1rem;">Where the program lands in this course</h4>' + tableHTML(["Program module","Course modules","What is added"], ECA_MAP[track]);
+  h += '<h4 style="margin:1.4rem 0 .4rem; font-size:1rem;">Where the AI-augmented layer lands in this course</h4>' + tableHTML(["AI-augmented topic","Course modules","What is added"], ECA_MAP[track]);
   return h;
 }
 
@@ -1811,7 +1882,7 @@ var PROMPTS = {
  ]
 };
 function appendixAHTML(track){
-  var h = '<p class="prose">Ready-to-use templates adapted from the program\'s prompt handbook. Paste them into an AI assistant and fill the bracketed parts. <strong>Every template in this course follows the same rule:</strong> '+GUARD_SCHEMA.charAt(0).toLowerCase()+GUARD_SCHEMA.slice(1)+'</p>';
+  var h = '<p class="prose">Ready-to-use templates for common statistical tasks. Paste them into an AI assistant and fill the bracketed parts. <strong>Every template in this course follows the same rule:</strong> '+GUARD_SCHEMA.charAt(0).toLowerCase()+GUARD_SCHEMA.slice(1)+'</p>';
   PROMPTS[track].forEach(function(p){
     h += '<div class="prompt-card"><h4>'+p[0]+'</h4><div class="meta">Used in: '+p[1]+'</div><div class="prompt">'+esc(p[2])+'</div></div>';
   });
@@ -1828,31 +1899,31 @@ var ETHICS = [
  ["Quality standards","Apply the same statistical quality frameworks to AI-assisted work as to traditional methods.","NQAF dimensions and automated validation (Track 1 Modules 7, 8) run on AI-assisted output unchanged."]
 ];
 var TECH = [
- ["AI platform access","Enterprise-grade LLM access with data-privacy guarantees (the program names ChatGPT Enterprise, Claude Team or equivalent). For this course the schema-only rule means a standard assistant is sufficient for the exercises, because no records are ever shared."],
+ ["AI platform access","Enterprise-grade LLM access with data-privacy guarantees (for example ChatGPT Enterprise, Claude Team or equivalent). For this course the schema-only rule means a standard assistant is sufficient for the exercises, because no records are ever shared."],
  ["Development environment","Jupyter Notebooks or RStudio with the course packages pre-installed (Chapter 2)."],
- ["Computing resources","Cloud or local machine; the program suggests 16 GB RAM minimum. The course notebooks run on far less because the data is small."],
+ ["Computing resources","Cloud or local machine; 16 GB RAM is a comfortable minimum. The course notebooks run on far less because the data is small."],
  ["Data security","Encryption in transit and at rest; anonymization tools. Never place real microdata in a public repository."],
  ["Collaboration tools","Version control (Git), shared workspaces, collaborative editing."]
 ];
 var DELIVERY = [
  ["Pre-workshop","Needs assessment and skill-gap analysis; environment setup and access provisioning; pre-reading; baseline knowledge assessment."],
- ["Core training (4 days)","Daily modules in the 15 / 45 / 30 / 15 structure (15-minute demonstration, 45-minute guided exercise, 30-minute independent challenge, 15-minute discussion); progressive complexity; peer learning; immediate application to real work tasks. The program's model is 70% hands-on practice, 30% instruction."],
+ ["Core training (4 days)","Daily modules in the 15 / 45 / 30 / 15 structure (15-minute demonstration, 45-minute guided exercise, 30-minute independent challenge, 15-minute discussion); progressive complexity; peer learning; immediate application to real work tasks. A good split is 70% hands-on practice, 30% instruction."],
  ["Post-training support","Three-month mentorship; monthly virtual office hours; online community of practice; resource library of templates and examples."],
  ["Assessment and evaluation","Pre- and post-training competency assessments; portfolio of completed exercises; 30/60/90-day impact evaluation; organizational productivity metrics."]
 ];
 function appendixBHTML(){
   var h = '<h3 style="margin-top:1rem;font-size:1.05rem;border:none;padding:0;">B.1 &nbsp;Ethical framework for AI-augmented statistics</h3>';
-  h += '<p class="prose">The program\'s six principles, with where this course practises each.</p>';
+  h += '<p class="prose">The six principles, with where this course practises each.</p>';
   h += tableHTML(["Principle","Implementation guideline (program)","Where practised here"], ETHICS);
   h += '<h3 style="margin-top:2rem;font-size:1.05rem;border:none;padding:0;">B.2 &nbsp;Technical requirements</h3>' + tableHTML(["Component","Specification"], TECH);
   h += '<h3 style="margin-top:2rem;font-size:1.05rem;border:none;padding:0;">B.3 &nbsp;Training delivery model</h3>' + tableHTML(["Phase","Activities"], DELIVERY);
   h += '<h3 style="margin-top:2rem;font-size:1.05rem;border:none;padding:0;">B.4 &nbsp;Success metrics and evaluation</h3>';
   h += '<div class="kv"><b>Individual competency.</b> Pre- and post-training test across the modules; a practical portfolio of completed exercises; peer evaluation; mentor assessment.</div>';
   h += '<div class="kv"><b>Organizational impact.</b> Time savings (hours spent on data preparation); quality improvement (accuracy and consistency); output timeliness (collection to published insight); policy impact (outputs cited in policy documents); staff satisfaction.</div>';
-  h += '<p class="prose">The time-saving figures in this site are the program\'s illustrations. The 30/60/90-day evaluation is how a cohort replaces them with its own measured numbers.</p>';
+  h += '<p class="prose">The time-saving figures in this site are illustrations. The 30/60/90-day evaluation is how a cohort replaces them with its own measured numbers.</p>';
   h += '<h3 style="margin-top:2rem;font-size:1.05rem;border:none;padding:0;">B.5 &nbsp;Resources</h3>';
-  h += '<div class="kv"><b>Software.</b> Open source: Jupyter, RStudio, VS Code, Git. Python: pandas, NumPy, scikit-learn, statsmodels, matplotlib, seaborn. R: tidyverse, caret, ggplot2, shiny. AI platforms named by the program: OpenAI API, Anthropic Claude, Google Gemini, Hugging Face.</div>';
-  h += '<div class="kv"><b>Recommended reading (as listed in the program document; titles not independently verified).</b> &ldquo;AI in Official Statistics: Opportunities and Challenges&rdquo; (UN Statistics Division); &ldquo;Prompt Engineering for Data Professionals&rdquo; (O\'Reilly Media); &ldquo;Ethical AI Guidelines for Government Agencies&rdquo; (OECD); &ldquo;Modern Statistical Workflows with Python/R&rdquo; (Springer).</div>';
+  h += '<div class="kv"><b>Software.</b> Open source: Jupyter, RStudio, VS Code, Git. Python: pandas, NumPy, scikit-learn, statsmodels, matplotlib, seaborn. R: tidyverse, caret, ggplot2, shiny. AI platforms: OpenAI API, Anthropic Claude, Google Gemini, Hugging Face.</div>';
+  h += '<div class="kv"><b>Suggested reading (titles not independently verified).</b> &ldquo;AI in Official Statistics: Opportunities and Challenges&rdquo; (UN Statistics Division); &ldquo;Prompt Engineering for Data Professionals&rdquo; (O\'Reilly Media); &ldquo;Ethical AI Guidelines for Government Agencies&rdquo; (OECD); &ldquo;Modern Statistical Workflows with Python/R&rdquo; (Springer).</div>';
   h += '<div class="kv"><b>Continuous learning.</b> Monthly webinars on emerging AI applications in statistics; quarterly workshops on advanced topics; an annual conference for sharing practice; an online certification pathway.</div>';
   return h;
 }
@@ -2832,5 +2903,36 @@ var savedTrack = "track2";
 try{ savedTrack = localStorage.getItem("t1t2-track") || "track2"; }catch(e){}
 applyTrack(savedTrack, {silent:true});
 
+})();
+
+/* ============================================================
+   PDF MENU + PRINT
+   The PDFs in docs/pdf/ are built by build_pdfs.py from this very page.
+   Printing from the browser also works: a print stylesheet hides the
+   navigation, shows both code tabs, and forces the light theme.
+   ============================================================ */
+(function(){
+  var menu = document.getElementById("pdfMenu"), btn = document.getElementById("pdfBtn");
+  if(!menu || !btn) return;
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    var open = menu.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.addEventListener("click", function(e){
+    if(!menu.contains(e.target)){ menu.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") menu.classList.remove("open"); });
+  var prevTheme = null;
+  window.addEventListener("beforeprint", function(){
+    prevTheme = document.documentElement.getAttribute("data-theme");
+    document.documentElement.setAttribute("data-theme", "light");
+  });
+  window.addEventListener("afterprint", function(){
+    if(prevTheme === null) document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", prevTheme);
+  });
+  var m = /[?&]pdf=(track1|track2|all)\b/.exec(location.search);
+  if(m) document.documentElement.classList.add("pdf-" + m[1]);
 })();
 </script>
