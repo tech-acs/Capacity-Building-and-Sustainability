@@ -1,6 +1,5 @@
 """
-Extra notebook cells that weave the UN ECA "AI-Augmented Statistical Productivity"
-program into the existing Track 1 / Track 2 notebooks. Imported by
+Extra notebook cells for the AI-augmented lens in the Track 1 / Track 2 notebooks. Imported by
 generate_track1_notebooks.py and generate_repo.py, which append these cells
 after each module's own content. Cells are (kind, text) pairs, kind in {"md","code"}.
 
@@ -9,7 +8,7 @@ the notebooks build the schema-only prompts and do the local analysis, so they
 run offline and never send rows anywhere.
 """
 
-AI_BADGE = "### AI-augmented lens · from the UN ECA training program\n\n"
+AI_BADGE = "### AI-augmented lens\n\n"
 
 # =====================================================================
 # TRACK 1  (paths relative to notebooks/track1/module-xx/)
@@ -18,7 +17,7 @@ T1 = {}
 
 T1[1] = {
 "python": [
-("md", AI_BADGE + """**AI as a statistical pair programr.** The fastest way to get a first harmonization mapping is to
+("md", AI_BADGE + """**AI as a statistical pair programmer.** The fastest way to get a first harmonization mapping is to
 describe the *schemas* to an AI assistant and ask for mapping rules, then check the result yourself.
 Rule of this course: **share column names and types, never rows.**
 
@@ -53,7 +52,7 @@ for k, f in files.items():
     print(f"Dataset {k}: unmapped source columns -> {sorted(unmapped) or 'none'}")"""),
 ],
 "r": [
-("md", AI_BADGE + """**AI as a statistical pair programr.** Describe the *schemas* (never the rows) to an assistant, ask for mapping rules,
+("md", AI_BADGE + """**AI as a statistical pair programmer.** Describe the *schemas* (never the rows) to an assistant, ask for mapping rules,
 then verify them yourself. The R version builds the same schema-only prompt and checks a hand-written mapping."""),
 ("code", """library(readr)
 
@@ -352,7 +351,7 @@ t(prompt_log)"""),
 # ---------------------------------------------------------------- T1 M10
 _ETHICS_MD = """### AI-augmented lens · ethical framework at the integration stage
 
-The UN ECA program's six principles map onto controls you can already build into a pipeline:
+Six principles map onto controls you can already build into a pipeline:
 
 | Principle | Control in an integration pipeline |
 |---|---|
@@ -488,12 +487,12 @@ nat |> mutate(x = year + (quarter - 1) / 4) |>
 }
 
 T2[6] = {
-"python": [("md", AI_BADGE + """**Natural-language querying, safely.** This module's schema-only / local-execution / summary-only pattern *is* the program's data-privacy
+"python": [("md", AI_BADGE + """**Natural-language querying, safely.** This module's schema-only / local-execution / summary-only pattern *is* the data-privacy
 principle in code: never input sensitive personal data into public AI systems. Two additions from the ECA framework:
 
 - **Version-control prompts.** Keep each prompt in a file under git, with the model name, date and your reviewer's name, and set seeds for any stochastic step.
 - **Multi-step conversations.** Re-send the *schema and the previous aggregate result*, never the rows, when you ask follow-up questions.""")],
-"r": [("md", AI_BADGE + """Schema-only / local-execution / summary-only is the program's data-privacy principle in code. Version-control prompts (file + model + date + reviewer) and seed stochastic steps.""")],
+"r": [("md", AI_BADGE + """Schema-only / local-execution / summary-only is the data-privacy principle in code. Version-control prompts (file + model + date + reviewer) and seed stochastic steps.""")],
 }
 
 T2[7] = {

@@ -12,7 +12,7 @@ import uuid
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
-from notebook_ai_extras import T2 as AI_EXTRAS  # AI-augmented lens cells (UN ECA programme)
+from notebook_ai_extras import T2 as AI_EXTRAS  # AI-augmented lens cells
 _id_counter = itertools.count(1)
 
 def _cell_id():

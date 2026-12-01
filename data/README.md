@@ -50,7 +50,7 @@ real HDX `ADM2_PCODE`. Province and district names are real Rwandan
 geography (that's just a fact, not a statistic); everything numeric is
 `numpy.random` output.
 
-## AI-augmented exercise data (added with the UN ECA program material)
+## AI-augmented exercise data
 
 The "AI-augmented lens" panels on the course site use a second, independent set
 of **synthetic** files. They have their own seeded generator, so they never

@@ -16,49 +16,14 @@ and its Chapter 2 setup steps bring them straight back into this same repo.
   published dataset from chart to interactive map to dashboard to forecast
   to a responsible AI-governed analytic hub.
 
-## AI-augmented statistical productivity (UN ECA program material)
+## AI-augmented statistical productivity
 
-Both tracks integrate content from the UN Economic Commission for Africa Capacity Development
-Division training program *AI-Augmented Statistical Productivity* (Feb 2026): workflow diagrams,
-prompt templates, hands-on challenges (the messy dataset challenge, Prompt-to-Dashboard, the
-forecasting challenge, the 60-minute policy brief), the ethical framework and the implementation
-and evaluation framework. On the site look for the violet **AI-augmented lens** panels, plus
-Appendix A (prompt handbook) and Appendix B (ethics, implementation, evaluation) in each track.
-All exercise data is synthetic and documented in `data/README.md`. The program's time-saving
-figures are its own illustrations, not measurements.
-
-**Course site (GitHub Pages):** `https://tech-acs.github.io/Capacity-Building-and-Sustainability/`
-*(live once you push and enable Pages, see "Publishing the site" below)*
-
-```
-track2-course/
-  docs/
-    index.html              # the course site, Track 1 / Track 2 switcher, GitHub Pages serves this folder
-  notebooks/
-    track1/
-      module-01-principles-data-integration/
-        python.ipynb
-        r.ipynb
-      module-02-connecting-extracting-sources/ ...  # ten Track 1 modules
-    module-01-visual-grammar-chart-selection/  ...  # ten Track 2 modules
-  apps/
-    streamlit_app.py        # Track 2 Python dashboard, Modules 5-6
-    shiny_app.R              # Track 2 R dashboard, Modules 5-6
-  data/
-    make_sample_data.py      # fast path: straight to the processed dataset
-    make_track1_sources.py    # slow path: Track 1's raw practice sources
-    _rwanda_synth.py           # shared seeded generator both paths call
-    make_ai_workshop_data.py   # synthetic exercise data for the AI-augmented lens (messy workbook, indicators)
-    fetch_world_bank.py        # optional: swap the synthetic national indicators for real World Bank series
-    README.md                   # what the data is, and how to swap in the real thing
-  environment/
-    requirements.txt          # pip install -r environment/requirements.txt (both tracks)
-    install.R                  # Rscript environment/install.R (both tracks)
-  build_site_figures.py        # rebuilds the site's themed SVG diagrams/charts and injects them into docs/index.html
-  notebook_ai_extras.py        # the "AI-augmented lens" notebook cells shared by both generators
-  generate_repo.py             # regenerates Track 2's notebooks from source
-  generate_track1_notebooks.py  # regenerates Track 1's notebooks from source
-```
+Both tracks include an AI-augmented layer: workflow diagrams, prompt templates, hands-on challenges
+(the messy dataset challenge, Prompt-to-Dashboard, the forecasting challenge, the 60-minute policy
+brief), an ethical framework and an implementation and evaluation framework. On the site, look for
+the violet **AI-augmented lens** panels, plus Appendix A (prompt handbook) and Appendix B (ethics,
+implementation, evaluation) in each track. All exercise data is synthetic and documented in
+`data/README.md`. The time-saving figures in the diagrams are illustrations, not measurements.
 
 ## Quickstart
 

@@ -1,7 +1,5 @@
 """
-Synthetic exercise data for the AI-augmented statistical-productivity
-material (adapted from the UN ECA "AI-Augmented Statistical Productivity"
-training programme).
+Synthetic exercise data for the AI-augmented statistical-productivity exercises.
 
 EVERYTHING HERE IS FABRICATED. These files are stand-ins so every exercise
 runs offline with no data-sharing agreement. They are NOT official statistics

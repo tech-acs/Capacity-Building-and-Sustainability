@@ -175,8 +175,8 @@ def fig1():
             b.append(box(x, r, 150, 70, e, ls, c))
             if i < 3:
                 b.append(arrow(x + 150, r + 35, x + 188, r + 35))
-    b.append(T(20, 130, "Total: 4 to 8 days (as stated in the source program)  ·  statistician spends ~80% of time on manual work", "note"))
-    b.append(T(20, 266, "Total: 4 to 8 hours (as stated)  ·  statistician spends ~80% of time on strategic work", "note"))
+    b.append(T(20, 130, "Total: 4 to 8 days (illustrative)  ·  statistician spends ~80% of time on manual work", "note"))
+    b.append(T(20, 266, "Total: 4 to 8 hours (illustrative)  ·  statistician spends ~80% of time on strategic work", "note"))
     return diagram(800, 286, "Two rows of boxes. Traditional: raw datasets, manual cleaning of two to five days, analysis of one to two days, report of one day. AI-augmented: raw datasets, AI auto-cleaning in hours, AI-assisted analysis, automated reports.", b)
 
 
@@ -260,7 +260,7 @@ def fig5():
 def fig6():
     b = []
     b.append(f'<rect class="layer" x="8" y="8" width="884" height="34" rx="8"/>')
-    b.append(T(450, 30, "AI augmentation layer · natural-language interface · automation · 80 to 90% time reduction (as stated in the source)", "layer-t", "middle"))
+    b.append(T(450, 30, "AI augmentation layer · natural-language interface · automation · 80 to 90% time reduction (illustrative)", "layer-t", "middle"))
     mods = [("Module 1", "AI-augmented ETL", "Track 1 · M1, M2, M4, M6, M8, M9", "u-a", "Statistician prompts & reviews"),
             ("Module 2", "AI-augmented EDA", "Track 2 · M1 to M3, M6", "u-b", "Statistician questions & validates"),
             ("Module 3", "AI-assisted modelling", "Track 2 · M7, M8, M10", "u-d", "Statistician guides & interprets"),
