@@ -7,9 +7,12 @@ files, and the README. Run once from the repo root:  python3 generate_repo.py
 import itertools
 import json
 import os
+import sys
 import uuid
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+from notebook_ai_extras import T2 as AI_EXTRAS  # AI-augmented lens cells (UN ECA programme)
 _id_counter = itertools.count(1)
 
 def _cell_id():
@@ -17,7 +20,7 @@ def _cell_id():
     return uuid.uuid5(uuid.NAMESPACE_OID, f"track2-cell-{next(_id_counter)}").hex[:8]
 
 # ------------------------------------------------------------------
-# notebook builder helpers (hand-rolled nbformat v4.5 — no nbformat dep needed to WRITE)
+# notebook builder helpers (hand-rolled nbformat v4.5, no nbformat dep needed to WRITE)
 # ------------------------------------------------------------------
 def md(text):
     return {"cell_type": "markdown", "id": _cell_id(), "metadata": {}, "source": text.splitlines(keepends=True)}
@@ -54,19 +57,19 @@ def header(m):
     return md(
 f"""# Module {m['num']}: {m['title']}
 
-**Unit {m['unit_letter']} · Week {m['week']}** · Track 2 — Visualization, Analytic Hubs & Responsible AI
+**Unit {m['unit_letter']} · Week {m['week']}** · Track 2: Visualization, analytic hubs & responsible AI
 
 {m['overview']}
 
 ## Learning objectives
 
-{chr(10).join(f"- **{o['level']}** _{o['bloom']}_ — {o['text']}" for o in m['objectives'])}
+{chr(10).join(f"- **{o['level']}** _{o['bloom']}_: {o['text']}" for o in m['objectives'])}
 
 ## Setup
 
 This notebook reads `../../data/processed/track2_dataset.csv`, built by
 `data/make_sample_data.py`. It is **synthetic** data shaped like the real
-NISR/HDX handoff described in the course site's Chapter 3 — swap in a real
+NISR/HDX handoff described in the course site's Chapter 3. Swap in a real
 extract by re-pointing the path below once you have one. See
 `data/README.md` for where to get real data and exactly what to rename.
 """
@@ -108,11 +111,11 @@ def footer(m):
 MODULES = [
 {
     "num": 1, "slug": "01-visual-grammar-chart-selection", "unit_letter": "A", "week": 1,
-    "title": "Visual Grammar & Chart Selection",
+    "title": "Visual grammar & chart selection",
     "overview": "Before touching a plotting library, this notebook reasons about a chart the way you'd "
                 "reason about a sentence: what claim is it making, and does the chosen form support or "
-                "undermine that claim. The code below builds the same two bars twice — once with a "
-                "truncated axis, once corrected — so the distortion is something you see, not just read about.",
+                "undermine that claim. The code below builds the same two bars twice, once with a "
+                "truncated axis, once corrected, so the distortion is something you see, not just read about.",
     "objectives": [
         {"level": "Foundational", "bloom": "Understand", "text": "Select an appropriate chart type for a stated data question."},
         {"level": "Foundational", "bloom": "Understand", "text": "Identify a specific flaw in a misleading chart."},
@@ -180,7 +183,7 @@ flawed + corrected"""
 },
 {
     "num": 2, "slug": "02-static-charts", "unit_letter": "A", "week": 2,
-    "title": "Static Charts in Python & R",
+    "title": "Static charts in Python & R",
     "overview": "Translating a Module 1 chart-type decision into working code, applied to the Chapter 3 dataset, "
                 "with a reusable house-style function and one small-multiples figure.",
     "objectives": [
@@ -209,17 +212,17 @@ by_district = df.groupby("district", as_index=False)["value"].mean().sort_values
 
 fig, ax = plt.subplots(figsize=(7, 4))
 sns.barplot(data=by_district, x="value", y="district", ax=ax, color="#1D6E73")
-house_style(ax, "Mean Value by District")
+house_style(ax, "Mean value by district")
 plt.tight_layout()
 plt.show()"""
         ),
-        md("### Small multiples\n\nOne distribution panel per province — the same house style, faceted."),
+        md("### Small multiples\n\nOne distribution panel per province, the same house style, faceted."),
         code(
 """g = sns.displot(
     df, x="value", col="province", col_wrap=3, height=2.6, color="#1D6E73"
 )
 g.set_titles("{col_name}")
-g.figure.suptitle("Value Distribution by Province", y=1.03, fontweight="bold")
+g.figure.suptitle("Value distribution by province", y=1.03, fontweight="bold")
 plt.show()"""
         ),
     ],
@@ -237,22 +240,22 @@ by_district <- df |>
 
 ggplot(by_district, aes(x = value, y = fct_reorder(district, value))) +
   geom_col(fill = "#1D6E73") +
-  labs(title = "Mean Value by District", x = NULL, y = NULL) +
+  labs(title = "Mean value by district", x = NULL, y = NULL) +
   house_theme"""
         ),
-        md("### Small multiples\n\nOne distribution panel per province — the same house style, faceted."),
+        md("### Small multiples\n\nOne distribution panel per province, the same house style, faceted."),
         code(
 """ggplot(df, aes(x = value)) +
   geom_histogram(fill = "#1D6E73", bins = 20) +
   facet_wrap(~ province) +
-  labs(title = "Value Distribution by Province", x = NULL, y = NULL) +
+  labs(title = "Value distribution by province", x = NULL, y = NULL) +
   house_theme"""
         ),
     ],
 },
 {
     "num": 3, "slug": "03-interactive-visualization", "unit_letter": "B", "week": 3,
-    "title": "Interactive Visualization",
+    "title": "Interactive visualization",
     "overview": "Extending static charting into the interactive layer the Unit C dashboards are built on: hover "
                 "text, and a dropdown that filters by province without leaving the chart.",
     "objectives": [
@@ -273,7 +276,7 @@ monthly = df.groupby(["date", "province"], as_index=False)["value"].mean()
 fig = px.line(
     monthly, x="date", y="value", color="province",
     hover_data={"value": ":.1f"},
-    title="Provincial Trend Over Time",
+    title="Provincial trend over time",
 )
 fig.update_layout(template="simple_white")
 fig.show()
@@ -291,7 +294,7 @@ monthly <- df |>
 
 p <- ggplot(monthly, aes(date, value, color = province)) +
   geom_line() +
-  labs(title = "Provincial Trend Over Time")
+  labs(title = "Provincial trend over time")
 
 ggplotly(p, tooltip = c("date", "value", "province"))
 # htmlwidgets::saveWidget(last_plot(), "outputs/trend_interactive.html")"""
@@ -300,10 +303,10 @@ ggplotly(p, tooltip = c("date", "value", "province"))
 },
 {
     "num": 4, "slug": "04-geospatial-analysis", "unit_letter": "B", "week": 4,
-    "title": "Geospatial Analysis & Mapping on P-codes",
+    "title": "Geospatial analysis & mapping on P-codes",
     "overview": "Joining the dataset to district boundaries on a P-code, then building a choropleth two ways: "
                 "a static one (fast, prints to a report) and an interactive one (a hover-able map for a dashboard). "
-                "The boundary file here is a **synthetic** grid standing in for the real HDX shapefile — same join "
+                "The boundary file here is a **synthetic** grid standing in for the real HDX shapefile; the same join "
                 "logic, fabricated geometry. See `data/README.md`.",
     "objectives": [
         {"level": "Foundational", "bloom": "Understand", "text": "Distinguish point data from polygon/boundary data; explain why averaging coordinates produces a misleading centroid."},
@@ -329,14 +332,14 @@ merged = admin.merge(latest, left_on="pcode_sim", right_on="district_pcode")
 
 fig, ax = plt.subplots(figsize=(6, 5))
 merged.plot(column="value", cmap="YlGnBu", legend=True, edgecolor="white", ax=ax)
-ax.set_title("Choropleth: Value by District (synthetic boundaries)")
+ax.set_title("Choropleth: value by district (synthetic boundaries)")
 ax.set_axis_off()"""
         ),
         md("### Interactive version"),
         code(
 """import folium
 
-# these are small illustrative rectangles, not real projected geometry —
+# these are small illustrative rectangles, not real projected geometry,
 # safe to silence the "geographic CRS" precision warning here
 with warnings.catch_warnings():
     warnings.simplefilter("ignore", category=UserWarning)
@@ -359,7 +362,7 @@ admin <- st_read("../../data/processed/admin_boundaries_synthetic.geojson", quie
 latest <- df |> filter(date == max(date))
 merged <- admin |> left_join(latest, by = c("pcode_sim" = "district_pcode"))
 
-plot(merged["value"], main = "Choropleth: Value by District (synthetic boundaries)")"""
+plot(merged["value"], main = "Choropleth: value by district (synthetic boundaries)")"""
         ),
         md("### Interactive version"),
         code(
@@ -376,7 +379,7 @@ leaflet(merged) |>
 },
 {
     "num": 5, "slug": "05-dashboard-foundations", "unit_letter": "C", "week": 5,
-    "title": "Dashboard Foundations",
+    "title": "Dashboard foundations",
     "overview": "A dashboard's chart-and-filter logic is worth proving out in a notebook before it goes into an "
                 "app. This notebook builds the exact aggregation the app's callback will run; the app itself "
                 "(Streamlit and Shiny versions) lives in `apps/` at the repo root and is run outside Jupyter.",
@@ -390,7 +393,7 @@ leaflet(merged) |>
     "assessment": "Design brief / structured worksheet, checklist-graded.",
     "needs_data": True,
     "python": [
-        md("### The filter logic the app's callback will run\n\nGiven a province, return the filtered frame the chart draws from — this is the function `apps/streamlit_app.py` calls on every dropdown change."),
+        md("### The filter logic the app's callback will run\n\nGiven a province, return the filtered frame the chart draws from. This is the function `apps/streamlit_app.py` calls on every dropdown change."),
         code(
 """def filter_by_province(frame, province):
     return frame[frame["province"] == province].sort_values("date")
@@ -399,10 +402,10 @@ sample = filter_by_province(df, df["province"].iloc[0])
 sample.plot(x="date", y="value", figsize=(7, 3.5), color="#1D6E73",
             title=f"Preview: {df['province'].iloc[0]}")"""
         ),
-        md("### The app\n\n```python\n# apps/streamlit_app.py  (excerpt — full file at the repo root)\nimport streamlit as st\nimport pandas as pd\n\nst.set_page_config(page_title=\"Rwanda Regional Hub\", layout=\"wide\")\ndf = pd.read_csv(\"data/processed/track2_dataset.csv\")\n\nprovince = st.sidebar.selectbox(\"Province\", sorted(df[\"province\"].unique()))\nfiltered = df[df[\"province\"] == province]\n\nst.title(\"Regional Analytic Hub, Prototype\")\nst.line_chart(filtered, x=\"date\", y=\"value\")\n```\n\nRun with `streamlit run apps/streamlit_app.py` from the repo root."),
+        md("### The app\n\n```python\n# apps/streamlit_app.py  (excerpt, full file at the repo root)\nimport streamlit as st\nimport pandas as pd\n\nst.set_page_config(page_title=\"Rwanda regional hub\", layout=\"wide\")\ndf = pd.read_csv(\"data/processed/track2_dataset.csv\")\n\nprovince = st.sidebar.selectbox(\"Province\", sorted(df[\"province\"].unique()))\nfiltered = df[df[\"province\"] == province]\n\nst.title(\"Regional analytic hub: prototype\")\nst.line_chart(filtered, x=\"date\", y=\"value\")\n```\n\nRun with `streamlit run apps/streamlit_app.py` from the repo root."),
     ],
     "r": [
-        md("### The filter logic the app's callback will run\n\nGiven a province, return the filtered frame the chart draws from — this is the function `apps/shiny_app.R` calls on every dropdown change."),
+        md("### The filter logic the app's callback will run\n\nGiven a province, return the filtered frame the chart draws from. This is the function `apps/shiny_app.R` calls on every dropdown change."),
         code(
 """filter_by_province <- function(frame, prov) {
   frame |> filter(province == prov) |> arrange(date)
@@ -413,19 +416,19 @@ ggplot(sample, aes(date, value)) +
   geom_line(color = "#1D6E73") +
   labs(title = paste("Preview:", df$province[1]))"""
         ),
-        md("### The app\n\n```r\n# apps/shiny_app.R  (excerpt — full file at the repo root)\nlibrary(shiny)\nlibrary(ggplot2)\n\ndf <- read.csv(\"data/processed/track2_dataset.csv\")\n\nui <- fluidPage(\n  titlePanel(\"Regional Analytic Hub, Prototype\"),\n  sidebarLayout(\n    sidebarPanel(selectInput(\"province\", \"Province\", sort(unique(df$province)))),\n    mainPanel(plotOutput(\"trend\"))\n  )\n)\n\nserver <- function(input, output) {\n  output$trend <- renderPlot({\n    ggplot(subset(df, province == input$province), aes(date, value)) +\n      geom_line(color = \"#1D6E73\")\n  })\n}\n\nshinyApp(ui, server)\n```\n\nRun with `Rscript -e \"shiny::runApp('apps/shiny_app.R')\"` from the repo root."),
+        md("### The app\n\n```r\n# apps/shiny_app.R  (excerpt, full file at the repo root)\nlibrary(shiny)\nlibrary(ggplot2)\n\ndf <- read.csv(\"data/processed/track2_dataset.csv\")\n\nui <- fluidPage(\n  titlePanel(\"Regional analytic hub: prototype\"),\n  sidebarLayout(\n    sidebarPanel(selectInput(\"province\", \"Province\", sort(unique(df$province)))),\n    mainPanel(plotOutput(\"trend\"))\n  )\n)\n\nserver <- function(input, output) {\n  output$trend <- renderPlot({\n    ggplot(subset(df, province == input$province), aes(date, value)) +\n      geom_line(color = \"#1D6E73\")\n  })\n}\n\nshinyApp(ui, server)\n```\n\nRun with `Rscript -e \"shiny::runApp('apps/shiny_app.R')\"` from the repo root."),
     ],
 },
 {
     "num": 6, "slug": "06-ai-assisted-analytics-pattern", "unit_letter": "C", "week": "6 + Extension",
-    "title": "AI-Assisted Analytics Pattern",
+    "title": "AI-assisted analytics pattern",
     "overview": "The track's signature pattern: share only the data **schema** with an LLM, run the code it returns "
                 "**locally**, and pass on only an **aggregate summary**. `call_llm()` below is a stand-in for a "
-                "real API call so this runs with no API key — swap in your provider's client and the rest of the "
+                "real API call so this runs with no API key. Swap in your provider's client and the rest of the "
                 "pattern is unchanged.",
     "objectives": [
         {"level": "Intermediate", "bloom": "Apply", "text": "Build a working, multi-filter dashboard with at least one chart and one map wired together."},
-        {"level": "Advanced", "bloom": "Analyze / Create, via the Extension", "text": "Integrate an AI-assisted analytics pattern (schema-only code generation, local execution, summary-only narration) with data-minimization safeguards designed in from the start."},
+        {"level": "Advanced", "bloom": "Analyze / Create, via the extension", "text": "Integrate an AI-assisted analytics pattern (schema-only code generation, local execution, summary-only narration) with data-minimization safeguards designed in from the start."},
         {"level": "Advanced", "bloom": "Analyze / Create", "text": "Port a dashboard component's logic between Python and R without loss of correctness."},
     ],
     "exercise": "Extend the Module 5 prototype into a full dashboard (at least 2 filters, 1 chart, 1 map); add one "
@@ -440,7 +443,7 @@ ggplot(sample, aes(date, value)) +
         code(
 """def call_llm(prompt: str) -> str:
     \"\"\"Stand-in for a real LLM call. In the exercise, call your provider's
-    API here. Whatever it returns is executed locally in Step 2 — the
+    API here. Whatever it returns is executed locally in Step 2. The
     model only ever sees the schema from Step 1, never a data row.\"\"\"
     return "result = df.groupby('district')['value'].mean().sort_values(ascending=False).head(5)"
 
@@ -465,7 +468,7 @@ print("\\nWhat leaves the machine (aggregate only):\\n ", result.to_dict())"""
         code(
 """call_llm <- function(prompt) {
   # Stand-in for a real LLM call. In the exercise, call your provider's
-  # API here. Whatever it returns is executed locally in Step 2 — the
+  # API here. Whatever it returns is executed locally in Step 2. The
   # model only ever sees the schema from Step 1, never a data row.
   "result <- df |> group_by(district) |> summarise(value = mean(value)) |> arrange(desc(value)) |> head(5)"
 }
@@ -490,7 +493,7 @@ print(result)"""
 },
 {
     "num": 7, "slug": "07-forecasting", "unit_letter": "D", "week": 7,
-    "title": "Forecasting Regional Time Series",
+    "title": "Forecasting regional time series",
     "overview": "Small-N regional data rarely supports anything fancier than exponential smoothing, and the chart "
                 "must always carry a confidence interval, never a bare point forecast. Both languages below use the "
                 "same method (Holt-Winters exponential smoothing) so the outputs are directly comparable; if you "
@@ -522,7 +525,7 @@ ax = ts.plot(figsize=(8, 4), label="history", color="#1D6E73")
 forecast.plot(ax=ax, label="forecast", color="#AF4A2E")
 ax.fill_between(forecast.index, forecast - ci, forecast + ci, color="#AF4A2E", alpha=0.15, label="~90% band")
 ax.legend()
-ax.set_title("National Trend: History + 6-Month Forecast")
+ax.set_title("National trend: history + 6-month forecast")
 import matplotlib.pyplot as plt
 plt.show()
 
@@ -546,7 +549,7 @@ ts_data <- ts(monthly$value, frequency = 12)
 
 fit <- ets(ts_data)
 fc <- forecast(fit, h = 6, level = 90)
-autoplot(fc) + labs(title = "National Trend: History + 6-Month Forecast, 90% CI")
+autoplot(fc) + labs(title = "National trend: history + 6-month forecast, 90% CI")
 
 # --- Prophet alternative (if installed) ---
 # library(prophet)
@@ -559,7 +562,7 @@ autoplot(fc) + labs(title = "National Trend: History + 6-Month Forecast, 90% CI"
 },
 {
     "num": 8, "slug": "08-interpretable-models", "unit_letter": "D", "week": 7,
-    "title": "Interpretable First Models",
+    "title": "Interpretable first models",
     "overview": "A proper train/test split and an interpretable model family, chosen deliberately over anything "
                 "black-box, plus a one-paragraph plain-language translation of what the model actually says.",
     "objectives": [
@@ -591,7 +594,7 @@ print("\\nCoefficients (log-odds scale):\\n", coefs)"""
         md("**Plain-language summary (fill in after running):** the model correctly classifies about "
            "_[accuracy]_ of held-out cases. `feature_1` moves the odds of a positive outcome _[up/down]_ "
            "per unit increase; `feature_2` _[up/down]_. This is a first, interpretable pass, not a final "
-           "verdict — see the capstone rubric's Analytical Rigor line for what a complete report needs."),
+           "verdict; see the capstone rubric's Analytical Rigor line for what a complete report needs."),
     ],
     "r": [
         code(
@@ -614,12 +617,12 @@ tidy(log_fit)"""
         md("**Plain-language summary (fill in after running):** the model correctly classifies about "
            "_[accuracy]_ of held-out cases. `feature_1` moves the odds of a positive outcome _[up/down]_ "
            "per unit increase; `feature_2` _[up/down]_. This is a first, interpretable pass, not a final "
-           "verdict — see the capstone rubric's Analytical Rigor line for what a complete report needs."),
+           "verdict; see the capstone rubric's Analytical Rigor line for what a complete report needs."),
     ],
 },
 {
     "num": 9, "slug": "09-responsible-ai-eia", "unit_letter": "E", "week": 8,
-    "title": "UN/UNESCO Responsible AI Frameworks & Ethical Impact Assessment",
+    "title": "UN/UNESCO responsible AI frameworks & ethical impact assessment",
     "overview": "This notebook is mostly template, not code: a data inventory grounds the Ethical Impact "
                 "Assessment in the actual columns you are working with, then the EIA itself follows the structure "
                 "used throughout the course.",
@@ -629,7 +632,7 @@ tidy(log_fit)"""
     ],
     "exercise": "Ethical Impact Assessment worksheet, applied to your own Unit C dashboard. Replace every "
                 "_[bracketed]_ prompt below with your own answer.",
-    "assessment": "Scorecard / structured worksheet, checklist-graded. Feeds the capstone's Responsible AI "
+    "assessment": "Scorecard / structured worksheet, checklist-graded. Feeds the capstone's responsible AI "
                   "documentation criterion (20 pts).",
     "needs_data": True,
     "python": [
@@ -638,7 +641,7 @@ tidy(log_fit)"""
         md(
 """## Ethical Impact Assessment
 
-**Purpose.** _[Why does this hub exist — what decision does it inform?]_
+**Purpose.** _[Why does this hub exist, and what decision does it inform?]_
 
 **Data sources.** _[NISR EICV / census extract; HDX admin boundaries; note whether this run used real or synthetic data.]_
 
@@ -664,7 +667,7 @@ df |>
         md(
 """## Ethical Impact Assessment
 
-**Purpose.** _[Why does this hub exist — what decision does it inform?]_
+**Purpose.** _[Why does this hub exist, and what decision does it inform?]_
 
 **Data sources.** _[NISR EICV / census extract; HDX admin boundaries; note whether this run used real or synthetic data.]_
 
@@ -680,7 +683,7 @@ df |>
 },
 {
     "num": 10, "slug": "10-bias-fairness-audit", "unit_letter": "E", "week": 8,
-    "title": "Bias, Fairness & Sustainability Audit",
+    "title": "Bias, fairness & sustainability audit",
     "overview": "Auditing the Module 8 model for group-wise fairness by province, then drafting a mitigation "
                 "rather than stopping at detection.",
     "objectives": [
@@ -689,7 +692,7 @@ df |>
     ],
     "exercise": "Fairness audit report on the Module 8 model, disaggregated by province, with at least one drafted "
                 "mitigation.",
-    "assessment": "Graded audit report. The second, advanced-level formative touchpoint for the Responsible AI "
+    "assessment": "Graded audit report. The second, advanced-level formative touchpoint for the responsible AI "
                   "domain, immediately ahead of the capstone.",
     "needs_data": True,
     "python": [
@@ -757,6 +760,8 @@ for m in MODULES:
         if m["needs_data"]:
             cells.append(data_load_python() if lang == "python" else data_load_r())
         cells += m[body_key]
+        for kind, text in AI_EXTRAS.get(m['num'], {}).get(lang, []):
+            cells.append(md(text) if kind == 'md' else code(text))
         cells.append(footer(m))
         out = os.path.join(ROOT, "notebooks", f"module-{m['slug']}", f"{lang}.ipynb")
         write_nb(out, cells, lang)

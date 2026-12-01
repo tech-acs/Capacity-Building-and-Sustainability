@@ -1,0 +1,10 @@
+sheet,issue_type,count
+GDP,inconsistent period labels,16
+GDP,missing value coded as text,2
+GDP,stray blank row,1
+Labour,exact duplicate rows,3
+Labour,district name case/whitespace variants,13
+Labour,numbers stored as '12.3%' text,6
+Prices,four different date formats,12
+Prices,numbers stored as text,4
+all sheets,title/notes rows above the header,3

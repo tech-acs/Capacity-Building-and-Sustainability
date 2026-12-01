@@ -1,0 +1,101 @@
+year,province,district,district_pcode,unemployment_rate_pct,school_enrolment_pct,planted_anomaly
+2015,Kigali City,Gasabo,SIM-GAS,10.41,65.76,0
+2016,Kigali City,Gasabo,SIM-GAS,11.57,73.84,0
+2017,Kigali City,Gasabo,SIM-GAS,31.7,71.97,1
+2018,Kigali City,Gasabo,SIM-GAS,9.61,70.75,0
+2019,Kigali City,Gasabo,SIM-GAS,9.18,70.83,0
+2020,Kigali City,Gasabo,SIM-GAS,9.02,72.47,0
+2021,Kigali City,Gasabo,SIM-GAS,8.99,75.04,0
+2022,Kigali City,Gasabo,SIM-GAS,8.24,85.18,0
+2023,Kigali City,Gasabo,SIM-GAS,8.3,78.0,0
+2024,Kigali City,Gasabo,SIM-GAS,7.46,74.98,0
+2015,Kigali City,Kicukiro,SIM-KIC,18.3,75.03,0
+2016,Kigali City,Kicukiro,SIM-KIC,18.08,65.58,0
+2017,Kigali City,Kicukiro,SIM-KIC,17.6,68.63,0
+2018,Kigali City,Kicukiro,SIM-KIC,17.76,74.58,0
+2019,Kigali City,Kicukiro,SIM-KIC,17.2,73.36,0
+2020,Kigali City,Kicukiro,SIM-KIC,17.89,72.3,0
+2021,Kigali City,Kicukiro,SIM-KIC,17.01,75.66,0
+2022,Kigali City,Kicukiro,SIM-KIC,18.15,74.49,0
+2023,Kigali City,Kicukiro,SIM-KIC,16.91,76.78,0
+2024,Kigali City,Kicukiro,SIM-KIC,17.54,76.47,0
+2015,Kigali City,Nyarugenge,SIM-NYA,9.86,69.47,0
+2016,Kigali City,Nyarugenge,SIM-NYA,10.07,75.65,0
+2017,Kigali City,Nyarugenge,SIM-NYA,9.94,73.17,0
+2018,Kigali City,Nyarugenge,SIM-NYA,10.42,69.35,0
+2019,Kigali City,Nyarugenge,SIM-NYA,9.12,72.26,0
+2020,Kigali City,Nyarugenge,SIM-NYA,10.3,72.78,0
+2021,Kigali City,Nyarugenge,SIM-NYA,9.23,66.7,0
+2022,Kigali City,Nyarugenge,SIM-NYA,9.25,77.24,0
+2023,Kigali City,Nyarugenge,SIM-NYA,9.68,78.49,0
+2024,Kigali City,Nyarugenge,SIM-NYA,8.99,77.42,0
+2015,Northern,Musanze,SIM-MUS,17.75,73.06,0
+2016,Northern,Musanze,SIM-MUS,18.37,75.03,0
+2017,Northern,Musanze,SIM-MUS,20.08,74.09,0
+2018,Northern,Musanze,SIM-MUS,19.29,78.27,0
+2019,Northern,Musanze,SIM-MUS,17.65,74.36,0
+2020,Northern,Musanze,SIM-MUS,18.35,71.6,0
+2021,Northern,Musanze,SIM-MUS,19.36,73.66,0
+2022,Northern,Musanze,SIM-MUS,17.2,77.1,0
+2023,Northern,Musanze,SIM-MUS,18.2,75.4,0
+2024,Northern,Musanze,SIM-MUS,16.82,79.61,0
+2015,Northern,Gicumbi,SIM-GIC,11.15,68.7,0
+2016,Northern,Gicumbi,SIM-GIC,11.56,76.43,0
+2017,Northern,Gicumbi,SIM-GIC,12.23,71.87,0
+2018,Northern,Gicumbi,SIM-GIC,11.37,75.32,0
+2019,Northern,Gicumbi,SIM-GIC,11.75,76.27,0
+2020,Northern,Gicumbi,SIM-GIC,12.35,71.48,0
+2021,Northern,Gicumbi,SIM-GIC,9.73,75.33,0
+2022,Northern,Gicumbi,SIM-GIC,11.29,77.16,0
+2023,Northern,Gicumbi,SIM-GIC,10.75,76.5,0
+2024,Northern,Gicumbi,SIM-GIC,11.49,79.94,0
+2015,Southern,Huye,SIM-HUY,8.67,74.39,0
+2016,Southern,Huye,SIM-HUY,10.12,73.28,0
+2017,Southern,Huye,SIM-HUY,9.37,70.38,0
+2018,Southern,Huye,SIM-HUY,9.58,69.88,0
+2019,Southern,Huye,SIM-HUY,38.4,70.27,1
+2020,Southern,Huye,SIM-HUY,9.26,76.41,0
+2021,Southern,Huye,SIM-HUY,10.21,76.52,0
+2022,Southern,Huye,SIM-HUY,9.26,81.36,0
+2023,Southern,Huye,SIM-HUY,8.26,74.32,0
+2024,Southern,Huye,SIM-HUY,8.29,77.81,0
+2015,Southern,Nyanza,SIM-NYZ,16.54,68.58,0
+2016,Southern,Nyanza,SIM-NYZ,15.64,72.94,0
+2017,Southern,Nyanza,SIM-NYZ,15.34,74.05,0
+2018,Southern,Nyanza,SIM-NYZ,14.16,77.07,0
+2019,Southern,Nyanza,SIM-NYZ,15.0,71.49,0
+2020,Southern,Nyanza,SIM-NYZ,14.34,71.28,0
+2021,Southern,Nyanza,SIM-NYZ,13.72,71.89,0
+2022,Southern,Nyanza,SIM-NYZ,13.83,85.19,0
+2023,Southern,Nyanza,SIM-NYZ,14.03,79.39,0
+2024,Southern,Nyanza,SIM-NYZ,12.04,79.24,0
+2015,Eastern,Rwamagana,SIM-RWA,12.73,64.92,0
+2016,Eastern,Rwamagana,SIM-RWA,11.73,65.35,0
+2017,Eastern,Rwamagana,SIM-RWA,13.36,73.22,0
+2018,Eastern,Rwamagana,SIM-RWA,12.21,72.09,0
+2019,Eastern,Rwamagana,SIM-RWA,10.37,74.13,0
+2020,Eastern,Rwamagana,SIM-RWA,10.64,71.59,0
+2021,Eastern,Rwamagana,SIM-RWA,10.81,75.73,0
+2022,Eastern,Rwamagana,SIM-RWA,10.33,73.98,0
+2023,Eastern,Rwamagana,SIM-RWA,9.46,77.22,0
+2024,Eastern,Rwamagana,SIM-RWA,10.69,73.29,0
+2015,Eastern,Nyagatare,SIM-NYG,17.99,68.22,0
+2016,Eastern,Nyagatare,SIM-NYG,19.37,72.1,0
+2017,Eastern,Nyagatare,SIM-NYG,17.25,66.15,0
+2018,Eastern,Nyagatare,SIM-NYG,17.73,77.14,0
+2019,Eastern,Nyagatare,SIM-NYG,17.9,66.65,0
+2020,Eastern,Nyagatare,SIM-NYG,16.72,74.87,0
+2021,Eastern,Nyagatare,SIM-NYG,18.34,75.82,0
+2022,Eastern,Nyagatare,SIM-NYG,17.62,79.52,0
+2023,Eastern,Nyagatare,SIM-NYG,18.31,75.17,0
+2024,Eastern,Nyagatare,SIM-NYG,17.65,75.23,0
+2015,Western,Rubavu,SIM-RUB,9.19,70.51,0
+2016,Western,Rubavu,SIM-RUB,10.1,73.48,0
+2017,Western,Rubavu,SIM-RUB,8.77,72.94,0
+2018,Western,Rubavu,SIM-RUB,9.19,77.16,0
+2019,Western,Rubavu,SIM-RUB,8.46,70.27,0
+2020,Western,Rubavu,SIM-RUB,9.03,71.93,0
+2021,Western,Rubavu,SIM-RUB,7.47,78.13,0
+2022,Western,Rubavu,SIM-RUB,2.1,66.97,1
+2023,Western,Rubavu,SIM-RUB,7.13,73.88,0
+2024,Western,Rubavu,SIM-RUB,7.93,82.52,0

@@ -1,0 +1,53 @@
+source_sheet,period,geography,indicator,value
+GDP,2021-Q1,Rwanda (synthetic),gdp_growth_pct,4.47
+GDP,2021-Q2,Rwanda (synthetic),gdp_growth_pct,5.73
+GDP,2021-Q3,Rwanda (synthetic),gdp_growth_pct,5.19
+GDP,2021-Q4,Rwanda (synthetic),gdp_growth_pct,6.99
+GDP,2022-Q1,Rwanda (synthetic),gdp_growth_pct,5.68
+GDP,2022-Q2,Rwanda (synthetic),gdp_growth_pct,6.13
+GDP,2022-Q3,Rwanda (synthetic),gdp_growth_pct,
+GDP,2022-Q4,Rwanda (synthetic),gdp_growth_pct,3.41
+GDP,2023-Q1,Rwanda (synthetic),gdp_growth_pct,4.11
+GDP,2023-Q2,Rwanda (synthetic),gdp_growth_pct,4.73
+GDP,2023-Q3,Rwanda (synthetic),gdp_growth_pct,7.48
+GDP,2023-Q4,Rwanda (synthetic),gdp_growth_pct,
+GDP,2024-Q1,Rwanda (synthetic),gdp_growth_pct,8.01
+GDP,2024-Q2,Rwanda (synthetic),gdp_growth_pct,9.7
+GDP,2024-Q3,Rwanda (synthetic),gdp_growth_pct,7.09
+GDP,2024-Q4,Rwanda (synthetic),gdp_growth_pct,5.25
+Labour,2020,Gasabo,unemployment_rate_pct,9.0
+Labour,2021,Gasabo,unemployment_rate_pct,8.99
+Labour,2022,Gasabo,unemployment_rate_pct,8.24
+Labour,2023,Gasabo,unemployment_rate_pct,8.3
+Labour,2024,Gasabo,unemployment_rate_pct,7.5
+Labour,2020,Musanze,unemployment_rate_pct,18.35
+Labour,2021,Musanze,unemployment_rate_pct,19.36
+Labour,2022,Musanze,unemployment_rate_pct,17.2
+Labour,2023,Musanze,unemployment_rate_pct,18.2
+Labour,2024,Musanze,unemployment_rate_pct,16.82
+Labour,2020,Huye,unemployment_rate_pct,9.26
+Labour,2021,Huye,unemployment_rate_pct,10.21
+Labour,2022,Huye,unemployment_rate_pct,9.3
+Labour,2023,Huye,unemployment_rate_pct,8.26
+Labour,2024,Huye,unemployment_rate_pct,8.29
+Labour,2020,Nyagatare,unemployment_rate_pct,16.72
+Labour,2021,Nyagatare,unemployment_rate_pct,18.3
+Labour,2022,Nyagatare,unemployment_rate_pct,17.62
+Labour,2023,Nyagatare,unemployment_rate_pct,18.31
+Labour,2024,Nyagatare,unemployment_rate_pct,17.65
+Labour,2020,Rubavu,unemployment_rate_pct,9.0
+Labour,2021,Rubavu,unemployment_rate_pct,7.47
+Labour,2023,Rubavu,unemployment_rate_pct,7.13
+Labour,2024,Rubavu,unemployment_rate_pct,7.93
+Prices,2023-01,Rwanda (synthetic),cpi_index,100.17
+Prices,2023-02,Rwanda (synthetic),cpi_index,100.38
+Prices,2023-03,Rwanda (synthetic),cpi_index,100.95
+Prices,2023-04,Rwanda (synthetic),cpi_index,101.72
+Prices,2023-05,Rwanda (synthetic),cpi_index,101.69
+Prices,2023-06,Rwanda (synthetic),cpi_index,102.29
+Prices,2023-07,Rwanda (synthetic),cpi_index,102.97
+Prices,2023-08,Rwanda (synthetic),cpi_index,103.5
+Prices,2023-09,Rwanda (synthetic),cpi_index,104.76
+Prices,2023-10,Rwanda (synthetic),cpi_index,105.34
+Prices,2023-11,Rwanda (synthetic),cpi_index,105.8
+Prices,2023-12,Rwanda (synthetic),cpi_index,106.41

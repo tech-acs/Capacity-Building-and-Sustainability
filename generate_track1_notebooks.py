@@ -6,15 +6,18 @@ Run once from the repo root:  python3 generate_track1_notebooks.py
 Track 1's raw sources are data/raw/partner_a_finance_export.csv,
 partner_b_survey_export.csv, partner_c_hdx_pull.csv, and cod_ab_gazetteer.csv
 (see data/make_track1_sources.py). Module 9's pipeline notebook publishes
-data/processed/track2_dataset.csv directly — the exact file Track 2 reads —
+data/processed/track2_dataset.csv directly, the exact file Track 2 reads,
 proving the handoff instead of just describing it.
 """
 import itertools
 import json
 import os
+import sys
 import uuid
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+from notebook_ai_extras import T1 as AI_EXTRAS  # AI-augmented lens cells (UN ECA programme)
 _id_counter = itertools.count(1)
 
 def _cell_id():
@@ -55,7 +58,7 @@ def header(m):
     return md(
 f"""# Module {m['num']}: {m['title']}
 
-**Unit {m['unit_letter']} · Week {m['week']}** · Track 1 — Data Integration, Standards, Metadata & Quality
+**Unit {m['unit_letter']} · Week {m['week']}** · Track 1: Data integration, standards, metadata & quality
 
 {m['overview']}
 
@@ -75,7 +78,7 @@ RAW_NOTE = md(
 """## Setup
 
 This notebook reads the raw practice files in `../../../data/raw/`, built by
-`data/make_track1_sources.py` — three partner-style exports shaped like a
+`data/make_track1_sources.py`: three partner-style exports shaped like a
 real regional hub's source-system landscape (an ERP/financial export, a
 survey-platform export, and an HDX-style pull), plus the P-code gazetteer
 used to reconcile them. All four are **synthetic**; see `data/README.md`.
@@ -89,7 +92,7 @@ working through this notebook if those files aren't there yet."""
 MODULES = [
 {
     "num": 1, "slug": "01-principles-data-integration", "unit_letter": "A", "week": 1,
-    "title": "Principles of Data Integration & the Regional Data Landscape",
+    "title": "Principles of data integration & the regional data landscape",
     "overview": "Before touching a connector or a merge, this module frames why regional hubs need to integrate data from multiple systems at all, and the vocabulary (ETL/ELT, batch/API) used for the rest of the track.",
     "objectives": [
         "Explain why regional hubs need to integrate data from multiple systems.",
@@ -99,22 +102,22 @@ MODULES = [
     "needs_raw": False,
     "python": [
         md("## Lesson content\n\n"
-           "- **What data integration is.** Consolidating data from multiple systems — ERP/financial exports, survey "
-           "platforms (KoBoToolbox, ODK), partner reports, and UN data portals such as HDX — into a single, "
+           "- **What data integration is.** Consolidating data from multiple systems, ERP/financial exports, survey "
+           "platforms (KoBoToolbox, ODK), partner reports, and UN data portals such as HDX, into a single, "
            "analysis-ready store instead of scattered files.\n"
            "- **ETL vs. ELT.** Where the transformation happens, and why it matters for a small regional-hub team "
            "without dedicated data-engineering infrastructure.\n"
            "- **Batch vs. API-based integration.** Periodic file drops and scheduled pulls, versus near-real-time "
            "pulls that depend on source-system uptime and access.\n"
            "- **The \"single source of truth\" problem.** What goes wrong when finance, M&E, and a regional office "
-           "each keep their own slightly different copy of the same indicator — and why integration, not just "
+           "each keep their own slightly different copy of the same indicator, and why integration, not just "
            "visualization, is where that gets fixed."),
         code(
 """import pandas as pd
 
 # A minimal, self-contained illustration of the technique this module is
 # really teaching: combining exports with inconsistent column names while
-# preserving *provenance* — which source every row came from. Module 2
+# preserving *provenance*, which source every row came from. Module 2
 # brings in this course's real multi-source files; this cell keeps the
 # technique isolated from that complexity.
 partner_a = pd.DataFrame({"reg": ["Gasabo", "Huye"], "rev": [41.2, 38.9]})
@@ -133,16 +136,16 @@ combined"""
         md("### Mapping exercise\n\n"
            "A typical regional hub's source-system landscape: an ERP/financial system, a survey platform, partner "
            "Excel submissions, and HDX/OCHA datasets. This track's own practice data (Module 2 onward) mirrors "
-           "exactly this landscape — a finance export, a survey export, and an HDX-style pull."),
+           "exactly this landscape, a finance export, a survey export, and an HDX-style pull."),
     ],
     "r": [
-        md("## Lesson content\n\nSee the Python notebook for the full lesson content — identical in both languages."),
+        md("## Lesson content\n\nSee the Python notebook for the full lesson content (identical in both languages)."),
         code(
 """library(tidyverse)
 
 # A minimal, self-contained illustration of the technique this module is
 # really teaching: combining exports with inconsistent column names while
-# preserving *provenance* — which source every row came from.
+# preserving *provenance*, which source every row came from.
 partner_a <- tibble(reg = c("Gasabo", "Huye"), rev = c(41.2, 38.9))
 partner_b <- tibble(region_name = c("Musanze", "Rubavu"), rev = c(44.1, 36.7))
 
@@ -159,8 +162,8 @@ combined"""
 },
 {
     "num": 2, "slug": "02-connecting-extracting-sources", "unit_letter": "A", "week": 2,
-    "title": "Connecting to and Extracting Data from Multiple Sources",
-    "overview": "Introduces this track's real, three-source practice dataset: a SQL-style extraction from a local database standing in for the hub's ERP system, and a REST/HDX-style pull, run against files instead of the live internet so the notebook is reliable to re-run anywhere. Closes with the reverse pattern — publishing a hub's own dataset as a small API.",
+    "title": "Connecting to and extracting data from multiple sources",
+    "overview": "Introduces this track's real, three-source practice dataset: a SQL-style extraction from a local database standing in for the hub's ERP system, and a REST/HDX-style pull, run against files instead of the live internet so the notebook is reliable to re-run anywhere. Closes with the reverse pattern, publishing a hub's own dataset as a small API.",
     "objectives": [
         "Query a relational database with SQL from Python and R.",
         "Parse a REST/JSON-shaped extract the way an HDX or HAPI pull would arrive.",
@@ -175,7 +178,7 @@ combined"""
            "endpoint (HDX Python API client, or direct HAPI REST calls); this notebook reads the equivalent "
            "already-downloaded JSON/CSV shape so it stays reproducible offline.\n"
            "- **Handling failure gracefully.** Timeouts, rate limits, and expired credentials are the norm once "
-           "extraction is automated — always log and surface failures rather than let a script fail silently."),
+           "extraction is automated, always log and surface failures rather than let a script fail silently."),
         code(
 """import sqlite3
 import pandas as pd
@@ -212,7 +215,7 @@ except TimeoutError as e:
 api_df.head()"""
         ),
         md(
-"""### Module 2 Extension — worked example: serving integrated data as an API
+"""### Module 2 extension, worked example: serving integrated data as an API
 
 *Optional advanced pattern, completes the loop with Module 9's "publish" step.* The rest of this module covers
 consuming other people's APIs; the reverse is exposing the hub's own harmonized, validated dataset (Module 9's
@@ -249,7 +252,7 @@ def get_district(pcode: str):
         ),
     ],
     "r": [
-        md("## Lesson content\n\nSee the Python notebook for the full lesson content — identical in both languages."),
+        md("## Lesson content\n\nSee the Python notebook for the full lesson content (identical in both languages)."),
         code(
 """library(DBI)
 library(RSQLite)
@@ -282,11 +285,11 @@ api_df <- tryCatch(
 )
 head(api_df)"""
         ),
-        md("### Module 2 Extension — worked example: serving integrated data as an API\n\n"
+        md("### Module 2 extension, worked example: serving integrated data as an API\n\n"
            "The R equivalent of FastAPI is **plumber**: ordinary functions turned into HTTP endpoints via "
-           "lightweight `#*` annotations. Illustrative only — run from a terminal, not inline here."),
+           "lightweight `#*` annotations. Illustrative only, run from a terminal, not inline here."),
         code(
-'''# api.R — run with: plumber::pr("api.R") |> plumber::pr_run(port = 8000)  (not executed here)
+'''# api.R, run with: plumber::pr("api.R") |> plumber::pr_run(port = 8000)  (not executed here)
 library(plumber)
 library(dplyr)
 library(readr)
@@ -318,11 +321,11 @@ function(pcode, res) {
     ],
     "exercise": "Extract the finance export via a SQL query and the HDX-style pull via the file-based simulation above, in both Python and R, and confirm the failure-handling branch logs rather than crashes when `timeout_ok=False`.",
     "assessment": "Submitted script plus resulting extracted tables, graded on correct filtering, and on graceful (not silent) handling of the simulated timeout.",
-    "governance": "The discussion prompt for the API extension: what access control would this API need before it could be exposed outside the hub's internal network — and which Module 10 governance practices (licensing, sensitive-field review, an accountable owner) apply just as much to an API endpoint as to a shared CSV file?",
+    "governance": "The discussion prompt for the API extension: what access control would this API need before it could be exposed outside the hub's internal network, and which Module 10 governance practices (licensing, sensitive-field review, an accountable owner) apply just as much to an API endpoint as to a shared CSV file?",
 },
 {
     "num": 3, "slug": "03-core-data-standards", "unit_letter": "B", "week": 3,
-    "title": "Core Data Standards Used Across the UN System",
+    "title": "Core data standards used across the UN system",
     "overview": "A conceptual module: which standard applies to a given regional data type, and a working-level fluency in HXL, P-codes/CODs, IATI, and SDMX before Module 4 applies them.",
     "objectives": [
         "Identify which standard applies to a given regional data type: geographic, humanitarian needs, aid flows, or official statistics.",
@@ -331,7 +334,7 @@ function(pcode, res) {
     "needs_raw": False,
     "python": [
         md("## Lesson content\n\n"
-           "**HXL — Humanitarian Exchange Language.** A lightweight hashtag-tagging convention for humanitarian "
+           "**HXL (Humanitarian Exchange Language).** A lightweight hashtag-tagging convention for humanitarian "
            "datasets: a second header row of hashtags (`#adm1`, `#affected`, `#org`, `#sector`, `#date`, and about "
            "30 other core hashtags with optional attributes) that machines can read without requiring the source "
            "organization to change tools or workflows. The most-used hashtags in practice are `#affected`, "
@@ -340,25 +343,25 @@ function(pcode, res) {
            "authoritative reference datasets, most importantly administrative boundaries annotated with place "
            "codes (P-codes) at each level (adm0 country, adm1 region/province, adm2 district, and so on) and "
            "accompanied by a gazetteer. P-codes are the standard join key for combining datasets by location, "
-           "replacing fragile name-matching — the same pitfall flagged in the Track 2 geospatial module, solved "
+           "replacing fragile name-matching, the same pitfall flagged in the Track 2 geospatial module, solved "
            "properly here at the integration stage.\n\n"
-           "**IATI — International Aid Transparency Initiative Standard.** An XML-based standard for publishing "
+           "**IATI (International Aid Transparency Initiative Standard).** An XML-based standard for publishing "
            "development and humanitarian activity data, objectives, financial flows, sectors, and results, used "
            "by over 1,700 organizations. Relevant to a regional hub tracking donor funding flowing into its "
            "region from multiple agencies.\n\n"
-           "**SDMX — Statistical Data and Metadata eXchange.** An ISO standard (17369:2013), endorsed by the UN "
+           "**SDMX (Statistical Data and Metadata eXchange).** An ISO standard (17369:2013), endorsed by the UN "
            "Statistical Commission in 2008 as the preferred standard for exchanging statistical data and "
            "metadata. Used for reporting SDG indicators and official statistics in a form that stays comparable "
            "across countries and time.\n\n"
            "**Baseline ISO standards.** ISO 3166 (country codes) and ISO 8601 (date format, `YYYY-MM-DD`) are "
-           "small but critical — most cross-source join failures and date-parsing bugs in regional data trace "
+           "small but critical, most cross-source join failures and date-parsing bugs in regional data trace "
            "back to skipping these."),
         code(
 """import pandas as pd
 from io import StringIO
 
 # A tiny taste of reading HXL-tagged data: the second row carries the
-# hashtags, not the header row — and a well-written reader keys off the
+# hashtags, not the header row, and a well-written reader keys off the
 # hashtag, not the column's position, so reordering columns doesn't break it.
 hxl_csv = StringIO(
     "district,district_pcode,value\\n"
@@ -374,7 +377,7 @@ data"""
         ),
     ],
     "r": [
-        md("## Lesson content\n\nSee the Python notebook for the full lesson content — identical in both languages."),
+        md("## Lesson content\n\nSee the Python notebook for the full lesson content (identical in both languages)."),
         code(
 """library(readr)
 
@@ -397,7 +400,7 @@ data"""
 },
 {
     "num": 4, "slug": "04-applying-standards-harmonizing", "unit_letter": "B", "week": 4,
-    "title": "Applying Standards in Practice — Harmonizing Multi-Source Regional Data",
+    "title": "Applying standards in practice: harmonizing multi-source regional data",
     "overview": "The first module where all three of this track's raw sources meet: joined on P-codes rather than names, dates normalized to ISO 8601, and a HXL tag row added to the published intermediate file.",
     "objectives": [
         "Add HXL hashtags to a raw dataset.",
@@ -414,7 +417,7 @@ data"""
            "gazetteer, then joining as an exact key, eliminating the silent mismatches that name-based joins "
            "produce (the same failure mode flagged, but not yet solved, in the Track 2 mapping module).\n"
            "- Normalizing dates to ISO 8601 before any merge, so a later join doesn't fail because one source "
-           "used `01/02/2025` and another used `2-Jan-25` — exactly the two formats Partner A and Partner B use "
+           "used `01/02/2025` and another used `2-Jan-25`: exactly the two formats Partner A and Partner B use "
            "here.\n"
            "- Validating coverage after every harmonization step: how many rows failed to match a P-code, and "
            "why. A harmonized dataset that silently drops unmatched rows is a data-quality problem masquerading "
@@ -480,7 +483,7 @@ print(f"Wrote {len(harmonized):,} rows (plus 1 HXL tag row) to harmonized_region
         ),
     ],
     "r": [
-        md("## Lesson content\n\nSee the Python notebook for the full lesson content — identical in both languages."),
+        md("## Lesson content\n\nSee the Python notebook for the full lesson content (identical in both languages)."),
         code(
 """library(tidyverse)
 
@@ -532,7 +535,7 @@ cat("Wrote", nrow(harmonized), "rows (plus 1 HXL tag row) to harmonized_regional
 },
 {
     "num": 5, "slug": "05-metadata-fundamentals", "unit_letter": "C", "week": 5,
-    "title": "Metadata Fundamentals — Why Document Data",
+    "title": "Metadata fundamentals: why document data",
     "overview": "A conceptual module: the three types of metadata, what goes wrong without it, and the core standards (Dublin Core, DDI, DCAT) used to structure it.",
     "objectives": [
         "Define metadata and its three types.",
@@ -547,20 +550,20 @@ cat("Wrote", nrow(harmonized), "rows (plus 1 HXL tag row) to harmonized_regional
            "who owns it: source, license, collection method, update frequency, owner).\n"
            "- **What goes wrong without metadata.** Nobody after the original author can assess whether a "
            "dataset is still fit for use, provenance gets lost within a few handovers, and undocumented "
-           "sensitive fields go unnoticed until they cause a data-protection incident — a direct link forward to "
+           "sensitive fields go unnoticed until they cause a data-protection incident, a direct link forward to "
            "the Track 2 Responsible AI modules.\n"
            "- **Dublin Core.** 15 general-purpose elements (title, creator, subject, description, date, format, "
            "source, language, and others), a fast, good-enough baseline for describing almost any dataset.\n"
            "- **DDI (Data Documentation Initiative).** A richer standard purpose-built for survey and statistical "
            "microdata, capturing variables, codebooks, and methodology in detail.\n"
            "- **DCAT (Data Catalog Vocabulary).** The standard used to describe datasets in a catalog so they can "
-           "be discovered and compared — effectively what HDX itself runs on (HDX is built on CKAN, whose "
+           "be discovered and compared, effectively what HDX itself runs on (HDX is built on CKAN, whose "
            "dataset metadata schema is DCAT-aligned): title, tags, organization, location, license, update "
            "frequency, and methodology notes per dataset.\n"
            "- **HXL's `#meta` hashtag.** The lightest-weight option: inline, per-column metadata for humanitarian "
            "datasets that don't warrant a full separate catalog record."),
         code(
-"""# A Dublin-Core-style metadata record for this track's harmonized output —
+"""# A Dublin-Core-style metadata record for this track's harmonized output,
 # the fast baseline described above, filled in by hand.
 metadata_record = {
     "title": "Harmonized Regional Wellbeing Indicator",
@@ -576,7 +579,7 @@ metadata_record"""
         ),
     ],
     "r": [
-        md("## Lesson content\n\nSee the Python notebook for the full lesson content — identical in both languages."),
+        md("## Lesson content\n\nSee the Python notebook for the full lesson content (identical in both languages)."),
         code(
 """metadata_record <- list(
   title = "Harmonized Regional Wellbeing Indicator",
@@ -596,7 +599,7 @@ metadata_record"""
 },
 {
     "num": 6, "slug": "06-metadata-catalogs-dictionaries", "unit_letter": "C", "week": 6,
-    "title": "Building Metadata Catalogs & Data Dictionaries",
+    "title": "Building metadata catalogs & data dictionaries",
     "overview": "Turns Module 5's concepts into code: an auto-generated data dictionary as a fast starting point, and a lightweight hub-wide catalog entry, both built from the Module 4 harmonized output.",
     "objectives": [
         "Generate a data dictionary programmatically from a dataframe.",
@@ -606,8 +609,8 @@ metadata_record"""
     "needs_raw": False,
     "python": [
         md("## Lesson content\n\n"
-           "- Auto-generating a data dictionary — column name, data type, % missing, number of unique values, "
-           "and a placeholder for a human-written description — as a fast starting point that a human then "
+           "- Auto-generating a data dictionary (column name, data type, % missing, number of unique values, "
+           "and a placeholder for a human-written description) as a fast starting point that a human then "
            "reviews and completes, rather than writing one from scratch.\n"
            "- Structuring a simple hub-wide catalog: one row per dataset covering title, source, update "
            "frequency, standard applied (HXL/P-code), owner, and sensitivity level, so staff can find and assess "
@@ -641,7 +644,7 @@ catalog_entry"""
         ),
     ],
     "r": [
-        md("## Lesson content\n\nSee the Python notebook for the full lesson content — identical in both languages."),
+        md("## Lesson content\n\nSee the Python notebook for the full lesson content (identical in both languages)."),
         code(
 """library(tidyverse)
 
@@ -674,7 +677,7 @@ catalog_entry"""
 },
 {
     "num": 7, "slug": "07-data-quality-frameworks", "unit_letter": "D", "week": 7,
-    "title": "Data Quality Frameworks & Dimensions",
+    "title": "Data quality frameworks & dimensions",
     "overview": "A conceptual module built around the UN National Quality Assurance Framework (NQAF): naming and applying its core dimensions to assess a real regional dataset.",
     "objectives": [
         "Name and define the core data-quality dimensions used in the UN NQAF.",
@@ -684,28 +687,28 @@ catalog_entry"""
     "python": [
         md("## Lesson content\n\n"
            "The **UN National Quality Assurance Framework (NQAF) Manual**, adopted by the UN Statistical "
-           "Commission in 2019, sets out a coherent, holistic quality-management system for official statistics "
-           "— and the same dimensions translate well to non-statistical regional operational data with light "
+           "Commission in 2019, sets out a coherent, holistic quality-management system for official statistics, "
+           "and the same dimensions translate well to non-statistical regional operational data with light "
            "adaptation. Core dimensions and the question each one answers for a regional dataset:\n\n"
-           "- **Accuracy & reliability** — does the data correctly represent what it claims to measure, and "
+           "- **Accuracy & reliability**: does the data correctly represent what it claims to measure, and "
            "would a repeat collection produce a consistent result?\n"
-           "- **Timeliness & punctuality** — is this the most recent available round, and was it released when "
+           "- **Timeliness & punctuality**: is this the most recent available round, and was it released when "
            "it was supposed to be?\n"
-           "- **Accessibility & clarity** — can the intended users actually find, obtain, and understand this "
+           "- **Accessibility & clarity**: can the intended users actually find, obtain, and understand this "
            "dataset without help from its creator?\n"
-           "- **Coherence & comparability** — does it agree with related datasets, and can it be compared across "
+           "- **Coherence & comparability**: does it agree with related datasets, and can it be compared across "
            "regions or time periods?\n"
-           "- **Relevance** — does it actually answer the questions decision-makers in the region are asking?\n"
-           "- **Completeness** — are all expected regions/periods/categories present, and are gaps documented "
+           "- **Relevance**: does it actually answer the questions decision-makers in the region are asking?\n"
+           "- **Completeness**: are all expected regions/periods/categories present, and are gaps documented "
            "rather than silently missing?\n\n"
            "Data quality and data responsibility are linked, not separate concerns: an inaccurate or incomplete "
            "dataset used confidently can cause as much harm in a humanitarian response as a mishandled sensitive "
-           "one — a theme picked up again in Module 10 and in Track 2's Responsible AI unit."),
+           "one, a theme picked up again in Module 10 and in Track 2's responsible AI unit."),
         code(
 """import pandas as pd
 
 # Score the Module 4 harmonized dataset against each NQAF dimension,
-# 1-5, with a one-line justification — the hands-on exercise below.
+# 1-5, with a one-line justification, the hands-on exercise below.
 scorecard = pd.DataFrame([
     {"dimension": "Accuracy & reliability", "score": 4, "justification": "Values fall in a plausible range; not independently re-verified against source systems."},
     {"dimension": "Timeliness & punctuality", "score": 5, "justification": "Monthly series is current through the latest published month."},
@@ -718,7 +721,7 @@ scorecard"""
         ),
     ],
     "r": [
-        md("## Lesson content\n\nSee the Python notebook for the full lesson content — identical in both languages."),
+        md("## Lesson content\n\nSee the Python notebook for the full lesson content (identical in both languages)."),
         code(
 """library(tibble)
 
@@ -739,7 +742,7 @@ scorecard"""
 },
 {
     "num": 8, "slug": "08-automated-validation-profiling", "unit_letter": "D", "week": 8,
-    "title": "Automated Data Validation & Profiling in Python and R",
+    "title": "Automated data validation & profiling in Python and R",
     "overview": "Codifies Module 7's quality dimensions as re-runnable rules with pandera, so every pipeline refresh is checked the same way automatically, and failing rows are flagged for review rather than silently dropped.",
     "objectives": [
         "Write automated, re-runnable validation rules: schema, ranges, and referential integrity against a P-code gazetteer.",
@@ -749,14 +752,14 @@ scorecard"""
     "python": [
         md("## Lesson content\n\n"
            "- **Why codify validation.** Manual eyeballing doesn't scale once a pipeline refreshes monthly or "
-           "more often — encoding the Module 7 quality checks as rules means every refresh is checked the same "
+           "more often, encoding the Module 7 quality checks as rules means every refresh is checked the same "
            "way, automatically.\n"
            "- **pandera** for schema, range, and uniqueness checks defined declaratively against a dataframe "
            "(the R equivalent is `pointblank`, with a human-readable pass/fail report; shown in the R notebook "
-           "for reference, not executed inline here since this repo doesn't install the full R stack — see the "
+           "for reference, not executed inline here since this repo doesn't install the full R stack, see the "
            "root README).\n"
            "- **Handling failures responsibly.** Failing rows should be flagged and routed for review, never "
-           "silently dropped — dropping bad rows quietly turns a data-quality problem into a data-completeness "
+           "silently dropped: dropping bad rows quietly turns a data-quality problem into a data-completeness "
            "problem nobody knows about."),
         code(
 """import pandera.pandas as pa
@@ -776,12 +779,12 @@ try:
     schema.validate(df, lazy=True)
     print("All validation checks passed.")
 except pa.errors.SchemaErrors as err:
-    print(err.failure_cases)   # flagged for review — not silently dropped
+    print(err.failure_cases)   # flagged for review, not silently dropped
     err.failure_cases.to_csv("../../../data/processed/validation_failures.csv", index=False)"""
         ),
     ],
     "r": [
-        md("## Lesson content\n\nSee the Python notebook for the full lesson content — identical in both languages. "
+        md("## Lesson content\n\nSee the Python notebook for the full lesson content (identical in both languages). "
            "This R cell mirrors the pandera checks with `pointblank`; it is syntax-checked but not executed in "
            "this repo (see the root README for why)."),
         code(
@@ -806,8 +809,8 @@ write_csv(get_data_extracts(agent, 1), "../../../data/processed/validation_failu
 },
 {
     "num": 9, "slug": "09-reproducible-pipeline", "unit_letter": "E", "week": "9 (part 1)",
-    "title": "Designing a Reproducible Data Integration Pipeline",
-    "overview": "Assembles ingest, standardize, validate, document, and publish into one reproducible, re-runnable pipeline — and this is the one that matters most for this course: its published output is data/processed/track2_dataset.csv, the exact file Track 2 reads.",
+    "title": "Designing a reproducible data integration pipeline",
+    "overview": "Assembles ingest, standardize, validate, document, and publish into one reproducible, re-runnable pipeline. This is the one that matters most for this course: its published output is data/processed/track2_dataset.csv, the exact file Track 2 reads.",
     "objectives": [
         "Assemble ingest, standardize, validate, document, and publish steps into one reproducible, re-runnable pipeline instead of manual point-and-click steps.",
         "Apply basic version control to pipeline outputs via dated, versioned filenames and a run log.",
@@ -873,7 +876,9 @@ def standardize(sources):
     published["date"] = published["date"].dt.strftime("%Y-%m-%d")
     for col in ("value", "feature_1", "feature_2"):
         published[col] = published[col].round(2)
-    return published.sort_values(["district", "date"]).reset_index(drop=True)
+    order = {code: i for i, code in enumerate(gaz["district_pcode"])}   # gazetteer order = Track 2's row order
+    return (published.assign(_o=published["district_pcode"].map(order))
+            .sort_values(["_o", "date"]).drop(columns="_o").reset_index(drop=True))
 
 def validate(df):
     gazetteer_codes = set(pd.read_csv("../../../data/raw/cod_ab_gazetteer.csv")["district_pcode"])
@@ -898,7 +903,7 @@ step("document", lambda: document(published))
 
 def publish(df):
     # Two outputs: the exact file Track 2 reads, and a dated, versioned
-    # copy for audit history — the "publish" and "version" halves of
+    # copy for audit history, the "publish" and "version" halves of
     # this module's lesson content.
     df.to_csv("../../../data/processed/track2_dataset.csv", index=False)
     timestamp = dt.date.today().isoformat()
@@ -908,11 +913,11 @@ step("publish", lambda: publish(published))
 pd.DataFrame(run_log).to_csv("../../../data/processed/run_log.csv", index=False)
 print(pd.DataFrame(run_log))
 print(f"\\nPublished {len(published):,} rows to data/processed/track2_dataset.csv")
-print("This is the exact file Track 2 Module 1 reads — the handoff, made real.")"""
+print("This is the exact file Track 2 Module 1 reads: the handoff, made real.")"""
         ),
         md("### Verifying the handoff\n\n"
            "If Track 2's `data/make_sample_data.py` has already been run in this repo, "
-           "`data/processed/track2_dataset.csv` should now contain the same values either way — this pipeline "
+           "`data/processed/track2_dataset.csv` should now contain the same values either way, this pipeline "
            "and that shortcut script are seeded identically. Run the cell below to confirm."),
         code(
 """import pandas as pd
@@ -924,7 +929,7 @@ check.head()"""
         ),
     ],
     "r": [
-        md("## Lesson content\n\nSee the Python notebook for the full lesson content — identical in both languages."),
+        md("## Lesson content\n\nSee the Python notebook for the full lesson content (identical in both languages)."),
         code(
 """library(tidyverse)
 
@@ -971,7 +976,7 @@ standardize <- function(sources) {
     transmute(date = format(date, "%Y-%m-%d"), province, district = district_name, district_pcode,
               indicator, value = round(rev, 2), feature_1 = round(feature_1, 2),
               feature_2 = round(feature_2, 2), outcome) %>%
-    arrange(district, date)
+    arrange(match(district_pcode, sources$gaz$district_pcode), date)   # gazetteer order = Track 2's row order
 }
 
 sources <- run_step("ingest", ingest)
@@ -986,23 +991,23 @@ print(enframe(unlist(run_log), "step", "status"))
 cat("\\nPublished", nrow(published), "rows to data/processed/track2_dataset.csv\\n")"""
         ),
     ],
-    "exercise": "Run this pipeline end-to-end on a fresh clone (after `python3 data/make_track1_sources.py`), confirm the run log shows every stage OK, and diff the published `track2_dataset.csv` against the copy produced by `data/make_sample_data.py` — they should match exactly.",
+    "exercise": "Run this pipeline end-to-end on a fresh clone (after `python3 data/make_track1_sources.py`), confirm the run log shows every stage OK, and diff the published `track2_dataset.csv` against the copy produced by `data/make_sample_data.py`: they should match exactly.",
     "assessment": "Pipeline runs successfully end-to-end on a held-out test dataset (graded live); run log correctly captures pass/fail of each stage.",
 },
 {
     "num": 10, "slug": "10-governance-responsibility-sustainability", "unit_letter": "E", "week": "9 (part 2)",
-    "title": "Data Governance, Responsibility & Sustainability of Integration Pipelines",
+    "title": "Data governance, responsibility & sustainability of integration pipelines",
     "overview": "Closes the track with the governance note that becomes a direct input to Track 2 Module 9's Ethical Impact Assessment: licensing, sensitive fields, ownership, and a plan for the pipeline to survive staff turnover.",
     "objectives": [
         "Draft a data-sharing and licensing note for an integrated dataset.",
         "Identify sustainability risks in a pipeline.",
-        "Connect integration-stage governance to the Responsible AI and data-protection practices covered in Track 2.",
+        "Connect integration-stage governance to the responsible AI and data-protection practices covered in Track 2.",
     ],
     "needs_raw": False,
     "python": [
         md("## Lesson content\n\n"
            "- **Data-sharing agreements and licensing.** Check the license of every source before merging or "
-           "redistributing — combining an openly licensed dataset with a restricted-use one usually makes the "
+           "redistributing, combining an openly licensed dataset with a restricted-use one usually makes the "
            "combined output restricted too.\n"
            "- **Applying the UN Principles on Personal Data Protection and Privacy and the OCHA/IASC Data "
            "Responsibility Guidelines at the integration stage.** This is the earliest point in the whole chain "
@@ -1022,14 +1027,14 @@ cat("\\nPublished", nrow(published), "rows to data/processed/track2_dataset.csv\
     ],
     "sensitive_fields": "None at district-month aggregation level; would need review if disaggregated below district.",
     "accountable_owner": "Regional Hub M&E Unit lead",
-    "credential_location": "Referenced via environment variable HUB_DB_CREDENTIALS, not hardcoded — see environment/",
+    "credential_location": "Referenced via environment variable HUB_DB_CREDENTIALS, not hardcoded, see environment/",
     "review_date": "Quarterly, aligned with the pipeline's refresh cadence",
 }
 governance_note"""
         ),
     ],
     "r": [
-        md("## Lesson content\n\nSee the Python notebook for the full lesson content — identical in both languages."),
+        md("## Lesson content\n\nSee the Python notebook for the full lesson content (identical in both languages)."),
         code(
 """governance_note <- list(
   pipeline = "Module 9 regional data integration pipeline",
@@ -1061,6 +1066,8 @@ for m in MODULES:
         if m["needs_raw"]:
             cells.append(RAW_NOTE)
         cells += m[body_key]
+        for kind, text in AI_EXTRAS.get(m['num'], {}).get(lang, []):
+            cells.append(md(text) if kind == 'md' else code(text))
         cells.append(footer(m))
         out = os.path.join(ROOT, "notebooks", "track1", f"module-{m['slug']}", f"{lang}.ipynb")
         write_nb(out, cells, lang)

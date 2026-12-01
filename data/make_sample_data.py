@@ -8,9 +8,9 @@ uses an obviously-fake "SIM-" prefix so it can never be mistaken for a real
 HDX ADM2_PCODE.
 
 This is the fast path: one command, straight to the processed dataset every
-Track 2 notebook reads. For the slower, more realistic path — three messy
+Track 2 notebook reads. For the slower, more realistic path, three messy
 raw source files reconciled through an actual Track 1 integration pipeline,
-producing this exact same dataset — see make_track1_sources.py and Track 1
+producing this exact same dataset, see make_track1_sources.py and Track 1
 Module 9. Both paths are seeded identically, so they agree on every number.
 
 Run once from the repo root:  python3 data/make_sample_data.py
@@ -33,7 +33,7 @@ df = generate_dataframe(seed=7)
 raw_path = os.path.join(RAW_DIR, "synthetic_eicv_extract.csv")
 df.to_csv(raw_path, index=False)
 
-# "Cleaned" processed copy — mirrors what Module 1's load-and-clean step does
+# "Cleaned" processed copy, mirrors what Module 1's load-and-clean step does
 # to a real extract (rename, dedupe, coerce dates, drop unkeyed rows).
 processed = df.copy()
 processed["date"] = pd.to_datetime(processed["date"])
@@ -42,7 +42,7 @@ processed.to_csv(os.path.join(PROCESSED_DIR, "track2_dataset.csv"), index=False)
 
 # A tiny synthetic "admin boundary" layer: one rectangle per district, inside
 # a made-up bounding box, tagged with the same SIM- pcode. Real geometry,
-# fabricated shapes — good enough to prove the join and mapping code, not to
+# fabricated shapes: good enough to prove the join and mapping code, not to
 # be mistaken for the real HDX file.
 features = []
 for province, district, pcode, lon_min, lon_max, lat_min, lat_max in DISTRICTS:

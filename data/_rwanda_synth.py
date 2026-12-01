@@ -1,13 +1,13 @@
 """
 Shared synthetic-data generator for the Rwanda-shaped sample dataset used
 throughout both tracks. Every number here is fabricated (numpy.random) and
-every P-code uses an obviously-fake "SIM-" prefix — see data/README.md.
+every P-code uses an obviously-fake "SIM-" prefix, see data/README.md.
 
 This module exists so that Track 1's raw, multi-source practice files
 (data/make_track1_sources.py) and Track 2's ready-to-use processed dataset
 (data/make_sample_data.py) are generated from the exact same seeded values.
 Track 1's integration pipeline, run correctly, reconstructs the identical
-numbers Track 2 ships out of the box — a real, checkable Track1 -> Track2
+numbers Track 2 ships out of the box, a real, checkable Track1 -> Track2
 handoff, not just a narrative one.
 
 Do not reorder the random calls below: Track 2's notebooks were executed
@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 # Real Rwandan province/district names (geography is a fact, not a
-# statistic) — paired with an obviously-synthetic P-code and a made-up
+# statistic), paired with an obviously-synthetic P-code and a made-up
 # bounding box cell so geopandas/sf have real-looking polygons to draw
 # without claiming to be the real HDX boundary file.
 DISTRICTS = [
@@ -42,7 +42,7 @@ N_MONTHS = 24
 
 def generate_rows(seed=7):
     """Returns the list-of-dicts row set behind track2_dataset.csv, and
-    only that set — deterministic given `seed`. Track 2 uses this
+    only that set, deterministic given `seed`. Track 2 uses this
     directly; Track 1's raw sources are this same set, split apart."""
     random.seed(seed)
     np.random.seed(seed)

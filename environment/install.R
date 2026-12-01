@@ -12,6 +12,7 @@ pkgs <- c(
   "forecast", "tidymodels",
   "fairness",
   "DBI", "RSQLite", "httr2",         # Track 1: connectivity (Module 2)
+  "readxl",                           # Track 1: messy Excel workbook (Module 4)
   "pointblank",                       # Track 1: validation (Module 8)
   "plumber",                          # Track 1: optional API extension (Module 2)
   "IRkernel"

@@ -8,7 +8,7 @@ Run from the repo root, after `python3 data/make_sample_data.py`:
 Two filters (province, district), one trend chart, one district-average bar
 chart, and one AI-assisted summary built strictly to the schema-only /
 local-execution / summary-only pattern from Module 6 (see the notebook for
-the fuller walkthrough — `call_llm` here is the same kind of stand-in).
+the fuller walkthrough, `call_llm` here is the same kind of stand-in).
 """
 import pandas as pd
 import streamlit as st
@@ -24,7 +24,7 @@ def load_data():
 
 
 def call_llm(prompt: str) -> str:
-    """Stand-in for a real LLM call — see Module 6. Only the schema in
+    """Stand-in for a real LLM call; see Module 6. Only the schema in
     `prompt` would ever reach a real provider; this fixed reply keeps the
     demo runnable with no API key."""
     return "result = frame.groupby('district')['value'].mean().sort_values(ascending=False).head(3)"
@@ -39,7 +39,7 @@ district = st.sidebar.multiselect("District", districts_in_province, default=dis
 
 filtered = df[(df["province"] == province) & (df["district"].isin(district))]
 
-st.title("Regional Analytic Hub — Prototype")
+st.title("Regional analytic hub: prototype")
 st.caption("Synthetic data. See data/README.md before treating any number here as real.")
 
 col1, col2 = st.columns([2, 1])

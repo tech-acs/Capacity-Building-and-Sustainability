@@ -1,0 +1,5 @@
+term,coef,std_err,p_value
+const,1.281,3.071,0.6783
+exports_growth_pct,0.108,0.023,0.0
+school_enrolment_pct,0.047,0.036,0.1912
+covid,-4.558,0.895,0.0

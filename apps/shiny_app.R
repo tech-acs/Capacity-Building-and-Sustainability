@@ -7,7 +7,7 @@
 # Two filters (province, district), one trend chart, one district-average
 # bar chart, and one AI-assisted summary built strictly to the schema-only /
 # local-execution / summary-only pattern from Module 6 (see the notebook for
-# the fuller walkthrough — call_llm() here is the same kind of stand-in).
+# the fuller walkthrough: call_llm() here is the same kind of stand-in).
 
 library(shiny)
 library(tidyverse)
@@ -15,14 +15,14 @@ library(tidyverse)
 df <- read_csv("data/processed/track2_dataset.csv", show_col_types = FALSE)
 
 call_llm <- function(prompt) {
-  # Stand-in for a real LLM call, see Module 6. Only the schema in `prompt`
+  # Stand-in for a real LLM call; see Module 6. Only the schema in `prompt`
   # would ever reach a real provider; this fixed reply keeps the demo
   # runnable with no API key.
   "result <- frame |> group_by(district) |> summarise(value = mean(value)) |> arrange(desc(value)) |> head(3)"
 }
 
 ui <- fluidPage(
-  titlePanel("Regional Analytic Hub — Prototype"),
+  titlePanel("Regional analytic hub: prototype"),
   tags$p(em("Synthetic data. See data/README.md before treating any number here as real.")),
   sidebarLayout(
     sidebarPanel(

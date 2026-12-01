@@ -10,6 +10,7 @@ ipykernel
 
 # connectivity & standards (Track 1, Modules 2, 4)
 requests
+openpyxl          # reads the messy Excel workbook (Track 1, Module 4)
 
 # data validation (Track 1, Modules 8-9)
 pandera

@@ -1,4 +1,4 @@
-# UN Regional Hub E-Learning Program — Track 1 & Track 2
+# UN Regional Hub E-Learning Program: Track 1 & Track 2
 
 One repository, two tracks, one way to use it: a readable course site
 (served by GitHub Pages from `docs/`, with a Track 1 / Track 2 switcher in
@@ -7,22 +7,33 @@ Python + R pair per module, twenty pairs total) that a participant gets with
 a single `git clone`. Point people at the site; the site's "Run it" links
 and its Chapter 2 setup steps bring them straight back into this same repo.
 
-- **Track 1 — Data Integration, Standards, Metadata & Quality.** Builds the
+- **Track 1: Data integration, standards, metadata & quality.** Builds the
   discipline and the pipeline: ingest three inconsistent partner-style
   sources, harmonize them on P-codes and HXL tags, document, validate, and
   publish. Its Module 9 notebook writes `data/processed/track2_dataset.csv`
-  directly — the literal input Track 2 assumes, not a narrated one.
-- **Track 2 — Visualization, Analytic Hubs & Responsible AI.** Takes that
+  directly, the literal input Track 2 assumes, not a narrated one.
+- **Track 2: Visualization, analytic hubs & responsible AI.** Takes that
   published dataset from chart to interactive map to dashboard to forecast
-  to a Responsible AI-governed analytic hub.
+  to a responsible AI-governed analytic hub.
 
-**Course site (GitHub Pages):** `https://seknewna.github.io/Capacity-Building-and-Sustainability/`
-*(live once you push and enable Pages — see "Publishing the site" below)*
+## AI-augmented statistical productivity (UN ECA program material)
+
+Both tracks integrate content from the UN Economic Commission for Africa Capacity Development
+Division training program *AI-Augmented Statistical Productivity* (Feb 2026): workflow diagrams,
+prompt templates, hands-on challenges (the messy dataset challenge, Prompt-to-Dashboard, the
+forecasting challenge, the 60-minute policy brief), the ethical framework and the implementation
+and evaluation framework. On the site look for the violet **AI-augmented lens** panels, plus
+Appendix A (prompt handbook) and Appendix B (ethics, implementation, evaluation) in each track.
+All exercise data is synthetic and documented in `data/README.md`. The program's time-saving
+figures are its own illustrations, not measurements.
+
+**Course site (GitHub Pages):** `https://tech-acs.github.io/Capacity-Building-and-Sustainability/`
+*(live once you push and enable Pages, see "Publishing the site" below)*
 
 ```
 track2-course/
   docs/
-    index.html              # the course site — Track 1 / Track 2 switcher, GitHub Pages serves this folder
+    index.html              # the course site, Track 1 / Track 2 switcher, GitHub Pages serves this folder
   notebooks/
     track1/
       module-01-principles-data-integration/
@@ -37,10 +48,14 @@ track2-course/
     make_sample_data.py      # fast path: straight to the processed dataset
     make_track1_sources.py    # slow path: Track 1's raw practice sources
     _rwanda_synth.py           # shared seeded generator both paths call
+    make_ai_workshop_data.py   # synthetic exercise data for the AI-augmented lens (messy workbook, indicators)
+    fetch_world_bank.py        # optional: swap the synthetic national indicators for real World Bank series
     README.md                   # what the data is, and how to swap in the real thing
   environment/
     requirements.txt          # pip install -r environment/requirements.txt (both tracks)
     install.R                  # Rscript environment/install.R (both tracks)
+  build_site_figures.py        # rebuilds the site's themed SVG diagrams/charts and injects them into docs/index.html
+  notebook_ai_extras.py        # the "AI-augmented lens" notebook cells shared by both generators
   generate_repo.py             # regenerates Track 2's notebooks from source
   generate_track1_notebooks.py  # regenerates Track 1's notebooks from source
 ```
@@ -48,7 +63,7 @@ track2-course/
 ## Quickstart
 
 ```bash
-git clone https://github.com/seknewna/Capacity-Building-and-Sustainability.git
+git clone https://github.com/tech-acs/Capacity-Building-and-Sustainability.git
 cd Capacity-Building-and-Sustainability
 
 # 1. Python environment (one venv, both tracks)
@@ -56,13 +71,13 @@ python3 -m venv track2-env && source track2-env/bin/activate
 pip install -r environment/requirements.txt
 python3 -m ipykernel install --user --name track2 --display-name "Python (track2)"
 
-# 2. R environment (optional — only needed for the r.ipynb notebooks and the dashboard apps)
+# 2. R environment (optional, only needed for the r.ipynb notebooks and the dashboard apps)
 Rscript environment/install.R
 
-# 3a. Fast path — Track 2 only, straight to the processed dataset
+# 3a. Fast path: Track 2 only, straight to the processed dataset
 python3 data/make_sample_data.py
 
-# 3b. Slow path — do Track 1 first, the way a real cohort would
+# 3b. Slow path: do Track 1 first, the way a real cohort would
 python3 data/make_track1_sources.py
 # then work notebooks/track1/module-01... through module-09... in order;
 # Module 9 publishes data/processed/track2_dataset.csv itself
@@ -71,7 +86,7 @@ python3 data/make_track1_sources.py
 jupyter lab notebooks/
 ```
 
-Open any `python.ipynb` or `r.ipynb` and run top to bottom — every Track 2
+Open any `python.ipynb` or `r.ipynb` and run top to bottom, every Track 2
 module notebook loads `data/processed/track2_dataset.csv`, however you got
 there in step 3. The course site's Chapter 2 (in either track) shows this
 same sequence alongside required-package tables and a project-structure
@@ -79,24 +94,24 @@ reference.
 
 ## Publishing the site
 
-1. Push this repo to `github.com/seknewna/Capacity-Building-and-Sustainability`
-   (already the repo this checkout points at — no URL edits needed).
+1. Push this repo to `github.com/tech-acs/Capacity-Building-and-Sustainability`
+   (already the repo this checkout points at, no URL edits needed).
 2. In **Settings → Pages**, set *Source* to **Deploy from a branch**, branch
    **main**, folder **`/docs`**. Save.
 3. GitHub builds the site at
-   `https://seknewna.github.io/Capacity-Building-and-Sustainability/` within
+   `https://tech-acs.github.io/Capacity-Building-and-Sustainability/` within
    a minute or two.
 
 Every "Open on GitHub" / "Open in Colab" link in both tracks, the
 `git clone` commands in both Chapter 2s, the topbar GitHub icon, and the
 footer link are all templated from the single `REPO` config object near the
 top of `docs/index.html`'s `<script>` block (`REPO.owner`, `REPO.name`,
-`REPO.branch`) — already set to this repo. If you fork or rename the repo,
+`REPO.branch`), already set to this repo. If you fork or rename the repo,
 that's the one place to edit; every generated link updates from it.
 
 ## What's already run, and what isn't
 
-The **Python notebooks are pre-executed**, in both tracks — clone the repo
+The **Python notebooks are pre-executed**, in both tracks. Clone the repo
 and open one, and the output (tables, charts, maps, model results, or for
 Track 1's Module 9, the actual published dataset) is already there. Re-run
 them yourself to confirm, or after you've swapped in real data. They also
@@ -114,7 +129,7 @@ prompt for notebooks executed elsewhere.
 
 ## The dataset, and the handoff between tracks
 
-Every Track 2 notebook runs out of the box against **synthetic** data —
+Every Track 2 notebook runs out of the box against **synthetic** data,
 real Rwandan province and district names, in a schema shaped like the real
 NISR/HDX handoff, but every number is `numpy.random` output and every
 P-code uses an obviously-fake `SIM-` prefix. There are two ways to produce
@@ -131,7 +146,7 @@ seeded source (`data/_rwanda_synth.py`):
 
 See `data/README.md` for exactly what's fabricated in both paths, and how
 to point either one at a real NISR extract and the real HDX boundary file
-instead — the join keys and column names are written against the schema,
+instead. The join keys and column names are written against the schema,
 not the specific source, so that swap doesn't touch the notebook code. For
 the full list of African data sources this dataset generalizes to (other
 national statistics offices, WorldPop, World Bank, Afrobarometer, and a
@@ -140,35 +155,35 @@ site.
 
 ## Module map
 
-**Track 1 — Data Integration, Standards, Metadata & Quality**
+**Track 1: Data integration, standards, metadata & quality**
 
 | # | Module | Unit | Week |
 |---|---|---|---|
-| 1 | Principles of Data Integration & the Regional Data Landscape | A | 1 |
-| 2 | Connecting to and Extracting Data from Multiple Sources (+ Extension) | A | 2 |
-| 3 | Core Data Standards Used Across the UN System | B | 3 |
-| 4 | Applying Standards in Practice — Harmonizing Multi-Source Regional Data | B | 4 |
-| 5 | Metadata Fundamentals — Why Document Data | C | 5 |
-| 6 | Building Metadata Catalogs & Data Dictionaries | C | 6 |
-| 7 | Data Quality Frameworks & Dimensions | D | 7 |
-| 8 | Automated Data Validation & Profiling in Python and R | D | 8 |
-| 9 | Designing a Reproducible Data Integration Pipeline | E | 9 (part 1) |
-| 10 | Data Governance, Responsibility & Sustainability of Integration Pipelines | E | 9 (part 2) |
+| 1 | Principles of data integration & the regional data landscape | A | 1 |
+| 2 | Connecting to and extracting data from multiple sources (+ Extension) | A | 2 |
+| 3 | Core data standards used across the UN system | B | 3 |
+| 4 | Applying standards in practice: harmonizing multi-source regional data | B | 4 |
+| 5 | Metadata fundamentals: why document data | C | 5 |
+| 6 | Building metadata catalogs & data dictionaries | C | 6 |
+| 7 | Data quality frameworks & dimensions | D | 7 |
+| 8 | Automated data validation & profiling in Python and R | D | 8 |
+| 9 | Designing a reproducible data integration pipeline | E | 9 (part 1) |
+| 10 | Data governance, responsibility & sustainability of integration pipelines | E | 9 (part 2) |
 
-**Track 2 — Visualization, Analytic Hubs & Responsible AI**
+**Track 2: Visualization, analytic hubs & responsible AI**
 
 | # | Module | Unit | Week |
 |---|---|---|---|
-| 1 | Visual Grammar & Chart Selection | A | 1 |
-| 2 | Static Charts in Python & R | A | 2 |
-| 3 | Interactive Visualization | B | 3 |
-| 4 | Geospatial Analysis & Mapping on P-codes | B | 4 |
-| 5 | Dashboard Foundations | C | 5 |
-| 6 | AI-Assisted Analytics Pattern | C | 6 |
-| 7 | Forecasting Regional Time Series | D | 7 |
-| 8 | Interpretable First Models | D | 7 |
-| 9 | UN/UNESCO Responsible AI Frameworks & Ethical Impact Assessment | E | 8 |
-| 10 | Bias, Fairness & Sustainability Audit | E | 8 |
+| 1 | Visual grammar & chart selection | A | 1 |
+| 2 | Static charts in Python & R | A | 2 |
+| 3 | Interactive visualization | B | 3 |
+| 4 | Geospatial analysis & mapping on P-codes | B | 4 |
+| 5 | Dashboard foundations | C | 5 |
+| 6 | AI-assisted analytics pattern | C | 6 |
+| 7 | Forecasting regional time series | D | 7 |
+| 8 | Interpretable first models | D | 7 |
+| 9 | UN/UNESCO responsible AI frameworks & ethical impact assessment | E | 8 |
+| 10 | Bias, fairness & sustainability audit | E | 8 |
 
 Each notebook carries its own learning objectives, a "Your turn" exercise
 matching the course site, and, where the module calls for it, a Responsible
@@ -181,7 +196,7 @@ track lists every module with a "Run it" link straight to its notebook pair.
 
 Each track also has a standalone Word curriculum document (the original
 competency-framework-style deliverable), generated separately and not part
-of this git history — see the two `.docx` files delivered alongside this
+of this git history, see the two `.docx` files delivered alongside this
 repo, or regenerate them from `build.js` (Track 2) / `build1.js` (Track 1)
 if you have the `docx` npm package installed.
 
@@ -207,11 +222,11 @@ jupyter nbconvert --to notebook --execute --inplace \
 
 If you edit `docs/index.html`'s module content, keep the module `num`
 fields in its `UNITS` (Track 2) / `UNITS_T1` (Track 1) arrays in sync with
-the matching `generate_*.py` script's `MODULES` list — the site's
+the matching `generate_*.py` script's `MODULES` list, the site's
 `SLUG_BY_NUM` / `SLUG_BY_NUM_T1` maps rely on the same numbering to link to
 the right notebook folder.
 
 ## License
 
-MIT — see `LICENSE`. Course content adapted from the UN Regional Hub
+MIT, see `LICENSE`. Course content adapted from the UN Regional Hub
 E-Learning Program, Tracks 1 and 2.

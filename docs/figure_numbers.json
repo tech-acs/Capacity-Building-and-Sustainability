@@ -1,0 +1,134 @@
+{
+ "time_savings": {
+  "trad_total": 18,
+  "ai_total": 3.5,
+  "ratio": 5.1
+ },
+ "quality_issues_total": 60,
+ "outliers": {
+  "robust": [
+   [
+    "Gasabo",
+    2017
+   ],
+   [
+    "Gicumbi",
+    2021
+   ],
+   [
+    "Huye",
+    2019
+   ],
+   [
+    "Rubavu",
+    2022
+   ]
+  ],
+  "iqr": [
+   [
+    "Gasabo",
+    2017
+   ],
+   [
+    "Huye",
+    2019
+   ]
+  ],
+  "fences": [
+   -2.39,
+   29.15
+  ]
+ },
+ "corr_gdp": {
+  "gdp_growth_pct": 1.0,
+  "unemployment_rate_pct": -0.27,
+  "inflation_pct": 0.32,
+  "exports_growth_pct": 0.41,
+  "school_enrolment_pct": 0.12
+ },
+ "forecast": {
+  "best": "ARIMA(1,1,0)+drift",
+  "rmse": {
+   "Naive (last value)": 0.97,
+   "Seasonal naive": 1.188,
+   "Linear trend": 0.764,
+   "ARIMA(1,1,0)+drift": 0.641
+  },
+  "coverage": 1.0
+ },
+ "regression": {
+  "r2": 0.457,
+  "n": 55,
+  "table": [
+   [
+    "const",
+    1.281,
+    3.071,
+    0.6783
+   ],
+   [
+    "exports_growth_pct",
+    0.108,
+    0.023,
+    0.0
+   ],
+   [
+    "school_enrolment_pct",
+    0.047,
+    0.036,
+    0.1912
+   ],
+   [
+    "covid",
+    -4.558,
+    0.895,
+    0.0
+   ]
+  ]
+ },
+ "model_cmp": {
+  "rmse": {
+   "Mean baseline": 1.866,
+   "Linear regression": 1.914,
+   "Random forest": 1.883,
+   "Gradient boosting": 1.758
+  },
+  "mae": {
+   "Mean baseline": 1.477,
+   "Linear regression": 1.544,
+   "Random forest": 1.439,
+   "Gradient boosting": 1.357
+  },
+  "importance": {
+   "Enrolment": 0.0,
+   "2020 shock": 0.0,
+   "Seasonality": 0.019,
+   "Last quarter GDP": 0.035,
+   "Exports growth": 0.217
+  }
+ },
+ "fairness": {
+  "demographic_parity_gap": 0.1,
+  "min_n": 4
+ },
+ "coverage": [
+  [
+   "Partner A (district name)",
+   1,
+   0,
+   240
+  ],
+  [
+   "Partner B (district name)",
+   1,
+   0,
+   240
+  ],
+  [
+   "Partner C (P-code)",
+   0,
+   0,
+   240
+  ]
+ ]
+}

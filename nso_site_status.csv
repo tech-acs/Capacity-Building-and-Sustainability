@@ -1,0 +1,54 @@
+country,website,pages_fetched,blocked_by_robots,emails_found,status
+Algeria,https://www.ons.dz,0,0,0,"error: SSLError: HTTPSConnectionPool(host='www.ons.dz', port=443): Max retries exceeded with url:"
+Egypt,https://www.capmas.gov.eg,6,0,0,no email found on fetched pages (try --render or check manually)
+Libya,https://bsc.ly,6,0,1,ok
+Morocco,https://www.hcp.ma,2,0,3,ok
+Tunisia,https://www.ins.tn,3,0,2,ok
+Sudan,http://cbs.gov.sd,0,0,0,"error: ConnectionError: HTTPConnectionPool(host='cbs.gov.sd', port=80): Max retries exceeded with url: /"
+Mauritania,https://ansade.mr,6,0,0,no email found on fetched pages (try --render or check manually)
+Djibouti,https://www.instad.dj,6,0,0,no email found on fetched pages (try --render or check manually)
+Somalia,https://www.nbs.gov.so,6,0,5,ok
+Ethiopia,https://ess.gov.et,6,0,5,ok
+Kenya,https://www.knbs.or.ke,0,0,0,"error: SSLError: HTTPSConnectionPool(host='www.knbs.or.ke', port=443): Max retries exceeded with "
+Uganda,https://www.ubos.org,0,0,0,"error: SSLError: HTTPSConnectionPool(host='www.ubos.org', port=443): Max retries exceeded with ur"
+Tanzania,https://www.nbs.go.tz,4,0,31,ok
+Rwanda,https://www.statistics.gov.rw,0,0,0,"error: SSLError: HTTPSConnectionPool(host='www.statistics.gov.rw', port=443): Max retries exceede"
+Burundi,https://www.insbu.bi,6,0,0,no email found on fetched pages (try --render or check manually)
+South Sudan,https://www.nbs.gov.ss,6,0,19,ok
+Seychelles,https://www.nbs.gov.sc,0,0,0,error: HTTPError: 403 Client Error: Forbidden for url: https://www.nbs.gov.sc/
+South Africa,https://www.statssa.gov.za,3,0,0,no email found on fetched pages (try --render or check manually)
+Namibia,https://nsa.org.na,5,0,1,ok
+Botswana,https://www.statsbots.org.bw,3,0,2,ok
+Zimbabwe,https://www.zimstat.co.zw,6,0,4,ok
+Zambia,https://www.zamstats.gov.zm,6,0,7,ok
+Malawi,https://nsomalawi.mw,2,0,2,ok
+Mozambique,http://www.ine.gov.mz,0,0,0,"error: ConnectTimeout: HTTPConnectionPool(host='www.ine.gov.mz', port=80): Max retries exceeded with ur"
+Lesotho,http://www.bos.gov.ls,3,0,6,ok
+Eswatini,http://www.gov.sz,0,0,0,"error: ConnectTimeout: HTTPConnectionPool(host='www.gov.sz', port=80): Max retries exceeded with url: /"
+Angola,https://www.ine.gov.ao,3,0,1,ok
+Cameroon,https://ins-cameroun.cm,0,0,0,"error: ConnectTimeout: HTTPSConnectionPool(host='ins-cameroun.cm', port=443): Max retries exceeded with"
+Chad,https://www.inseed.td,6,0,0,no email found on fetched pages (try --render or check manually)
+Central African Republic,https://www.icasees.org,6,0,12,ok
+Congo (Republic of the),https://ins-congo.cg,2,0,7,ok
+Democratic Republic of the Congo,https://insrdc.cd,1,0,8,ok
+Gabon,https://new.instatgabon.org,3,0,8,ok
+Equatorial Guinea,https://inege.org,0,0,0,error: HTTPError: 403 Client Error: Forbidden for url: https://inege.org/
+São Tomé and Príncipe,https://www.ine.st,4,0,1,ok
+Madagascar,https://www.instat.mg,2,0,5,ok
+Comoros,https://www.inseed-comores.org,2,0,1,ok
+Mauritius,https://statsmauritius.govmu.org,1,0,0,no email found on fetched pages (try --render or check manually)
+Benin,https://instad.bj,0,0,0,error: HTTPError: 503 Server Error: Service Temporarily Unavailable for url: https://instad.bj/
+Burkina Faso,https://www.insd.bf,2,0,1,ok
+Cabo Verde,https://www.ine.cv,6,0,0,no email found on fetched pages (try --render or check manually)
+Côte d'Ivoire,https://www.anstat.ci,0,0,0,error: HTTPError: 403 Client Error: Forbidden for url: https://www.anstat.ci/
+Gambia,https://www.gbosdata.org,4,0,2,ok
+Ghana,https://statsghana.gov.gh,6,0,8,ok
+Guinea,https://stat-guinee.org,3,0,2,ok
+Guinea-Bissau,https://www.stat-guinebissau.com,2,0,2,ok
+Liberia,https://lisgis.gov.lr,6,0,0,no email found on fetched pages (try --render or check manually)
+Mali,https://www.instat-mali.org,3,0,3,ok
+Niger,https://www.stat-niger.org,2,0,5,ok
+Nigeria,https://nigerianstat.gov.ng,3,0,45,ok
+Senegal,https://www.ansd.sn,0,0,0,"error: SSLError: HTTPSConnectionPool(host='www.ansd.sn', port=443): Max retries exceeded with url"
+Sierra Leone,https://statistics.sl,0,0,0,error: HTTPError: 403 Client Error: Forbidden for url: https://statistics.sl/
+Togo,https://inseed.tg,4,0,7,ok
