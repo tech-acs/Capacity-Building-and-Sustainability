@@ -1,5 +1,7 @@
 # UN Regional Hub E-Learning Program: Track 1 & Track 2
 
+**English** · [Français](README.fr.md)
+
 One repository, two tracks, one way to use it: a readable course site
 (served by GitHub Pages from `docs/`, with a Track 1 / Track 2 switcher in
 the topbar) and the runnable companion notebooks for both tracks (a
@@ -15,6 +17,30 @@ and its Chapter 2 setup steps bring them straight back into this same repo.
 - **Track 2: Visualization, analytic hubs & responsible AI.** Takes that
   published dataset from chart to interactive map to dashboard to forecast
   to a responsible AI-governed analytic hub.
+
+## Languages: English and French
+
+All content exists in English and French.
+
+- **Site**: the **EN | FR** switch in the top bar changes the whole page without a reload. `?lang=fr`
+  opens the site in French, and the choice is remembered in the browser.
+- **Notebooks**: `notebooks/` (English) and `notebooks-fr/` (French). Only the markdown text is
+  translated; code, outputs and code comments are identical. When the site is in French, its "Run it"
+  and "Open in Colab" links point to `notebooks-fr/`.
+- **PDFs**: `docs/pdf/` holds the three English PDFs and their three `-fr.pdf` counterparts.
+- **READMEs**: this file and `data/README.md` also exist as `README.fr.md` and `data/README.fr.md`.
+
+The French is a first draft that needs review by a native French speaker. Each kind of content is
+corrected in one place:
+
+| Content | File to edit | Command to apply |
+|---|---|---|
+| Site | `i18n/fr_site.json` (key = English block, value = French) | `python3 build_i18n.py` |
+| Notebooks | `i18n/notebooks_fr.json` (key = English paragraph, value = French) | `python3 build_fr_notebooks.py` |
+| PDFs | (none: generated from the site) | `python3 build_pdfs.py` |
+
+`python3 build_i18n.py --check` and `python3 build_fr_notebooks.py --check` list English blocks that
+have no French yet. The glossary used for the translation is in `i18n/glossary.md`.
 
 ## Download as PDF
 
@@ -185,6 +211,8 @@ wording fix or a new module doesn't mean hand-editing JSON files directly:
 ```bash
 python3 generate_repo.py                 # rewrites Track 2's 20 notebooks from the MODULES list
 python3 generate_track1_notebooks.py     # rewrites Track 1's 20 notebooks from the MODULES list
+python3 build_fr_notebooks.py            # rebuilds notebooks-fr/ from notebooks/ and i18n/notebooks_fr.json
+python3 build_i18n.py                    # re-injects i18n/fr_site.json into docs/index.html
 python3 data/make_sample_data.py         # rebuild the fast-path sample data if you changed its shape
 python3 data/make_track1_sources.py      # rebuild Track 1's raw sources if you changed their shape
 ```

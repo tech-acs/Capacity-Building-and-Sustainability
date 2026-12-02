@@ -1,5 +1,7 @@
 # Data
 
+**English** · [Français](README.fr.md)
+
 Every notebook in this repo runs against **synthetic** data by default, so a
 new clone works with no downloads, no registration, and no waiting on a data
 request. There are two ways to get it, and they agree on every number
