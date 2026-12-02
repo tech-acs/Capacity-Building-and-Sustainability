@@ -36,3 +36,5 @@ Please change a term everywhere if you prefer another translation.
 
 Typography: space before `:` `;` `?` `!`, guillemets « », decimal comma not applied to code or file names.
 Code, file names, commands, package names and column names are never translated.
+| Advancing data integration, innovation and capacity in Africa (project name) | Faire progresser l'intégration des données, l'innovation et les capacités en Afrique |
+| Economic Commission for Africa | Commission économique pour l'Afrique |

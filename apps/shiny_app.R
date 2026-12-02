@@ -22,7 +22,7 @@ call_llm <- function(prompt) {
 }
 
 ui <- fluidPage(
-  titlePanel("Regional analytic hub: prototype"),
+  titlePanel("Economic Commission for Africa analytic hub: prototype"),
   tags$p(em("Synthetic data. See data/README.md before treating any number here as real.")),
   sidebarLayout(
     sidebarPanel(
@@ -57,7 +57,7 @@ server <- function(input, output, session) {
       group_by(date) |>
       summarise(value = mean(value), .groups = "drop") |>
       ggplot(aes(date, value)) +
-      geom_line(color = "#1D6E73", linewidth = 1) +
+      geom_line(color = "#2B80C5", linewidth = 1) +
       theme_minimal()
   })
 
@@ -66,7 +66,7 @@ server <- function(input, output, session) {
       group_by(district) |>
       summarise(value = mean(value), .groups = "drop") |>
       ggplot(aes(x = fct_reorder(district, value), y = value)) +
-      geom_col(fill = "#1D6E73") +
+      geom_col(fill = "#2B80C5") +
       coord_flip() +
       labs(x = NULL) +
       theme_minimal()

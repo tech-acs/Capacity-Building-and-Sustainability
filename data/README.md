@@ -16,8 +16,7 @@ python3 data/make_sample_data.py
 
 **Slow path (the realistic one):** three messy raw sources reconciled
 through an actual Track 1 integration pipeline (notebooks
-`notebooks/track1/module-01...` through `module-09...`), which is what a
-real regional hub's data actually looks like before it's usable:
+`notebooks/track1/module-01...` through `module-09...`), which is what the Economic Commission for Africa's data actually looks like before it's usable:
 
 ```bash
 python3 data/make_track1_sources.py

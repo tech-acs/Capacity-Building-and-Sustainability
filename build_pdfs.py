@@ -28,10 +28,10 @@ OUT = ROOT / "docs" / "pdf"
 JOBS = [
     ("en", "track1", "track-1-data-integration.pdf", "Track 1: Data integration, standards, metadata & quality"),
     ("en", "track2", "track-2-visualization-analytic-hubs.pdf", "Track 2: Visualization, analytic hubs & responsible AI"),
-    ("en", "all", "full-course.pdf", "UN Regional Hub E-Learning Program: Tracks 1 and 2"),
+    ("en", "all", "full-course.pdf", "Advancing data integration, innovation and capacity in Africa: Tracks 1 and 2"),
     ("fr", "track1", "track-1-data-integration-fr.pdf", "Parcours 1 : intégration des données, normes, métadonnées et qualité"),
     ("fr", "track2", "track-2-visualization-analytic-hubs-fr.pdf", "Parcours 2 : visualisation, hubs analytiques et IA responsable"),
-    ("fr", "all", "full-course-fr.pdf", "Programme d'apprentissage en ligne des hubs régionaux de l'ONU : parcours 1 et 2"),
+    ("fr", "all", "full-course-fr.pdf", "Faire progresser l'intégration des données, l'innovation et les capacités en Afrique : parcours 1 et 2"),
 ]
 PAGE_OF = {"en": "Page {n} of {t}", "fr": "Page {n} sur {t}"}
 

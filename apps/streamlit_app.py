@@ -13,7 +13,7 @@ the fuller walkthrough, `call_llm` here is the same kind of stand-in).
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Rwanda Regional Hub", layout="wide")
+st.set_page_config(page_title="Economic Commission for Africa", layout="wide")
 
 DATA_PATH = "data/processed/track2_dataset.csv"
 
@@ -39,7 +39,7 @@ district = st.sidebar.multiselect("District", districts_in_province, default=dis
 
 filtered = df[(df["province"] == province) & (df["district"].isin(district))]
 
-st.title("Regional analytic hub: prototype")
+st.title("Economic Commission for Africa analytic hub: prototype")
 st.caption("Synthetic data. See data/README.md before treating any number here as real.")
 
 col1, col2 = st.columns([2, 1])

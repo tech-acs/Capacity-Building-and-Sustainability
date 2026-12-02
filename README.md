@@ -1,4 +1,6 @@
-# UN Regional Hub E-Learning Program: Track 1 & Track 2
+# Advancing data integration, innovation and capacity in Africa
+
+**UN Economic Commission for Africa E-Learning Program: Track 1 & Track 2**
 
 **English** · [Français](README.fr.md)
 
@@ -233,5 +235,4 @@ the right notebook folder.
 
 ## License
 
-MIT, see `LICENSE`. Course content adapted from the UN Regional Hub
-E-Learning Program, Tracks 1 and 2.
+MIT, see `LICENSE`.

@@ -157,7 +157,7 @@ planted = pd.read_csv("../../../data/processed/messy_workbook_planted_issues.csv
 display(rep)
 fig, ax = plt.subplots(figsize=(7, 3.4))
 d = planted.sort_values("count")
-ax.barh(d["issue_type"], d["count"], color="#1D6E73")
+ax.barh(d["issue_type"], d["count"], color="#2B80C5")
 ax.set_title("Planted problems in the messy workbook"); ax.set_xlabel("count")
 for s in ("top", "right"): ax.spines[s].set_visible(False)
 plt.tight_layout(); plt.show()"""),
@@ -211,7 +211,7 @@ chk <- full_join(truth, tidy, by = c("source_sheet", "period", "geography", "ind
 cat("answer key rows:", nrow(truth), " your rows:", nrow(tidy), "\\n")
 cat("values within tolerance:", sum(abs(chk$value_true - chk$value_clean) < 0.06, na.rm = TRUE), "\\n")
 planted <- read_csv("../../../data/processed/messy_workbook_planted_issues.csv", show_col_types = FALSE)
-ggplot(planted, aes(reorder(issue_type, count), count)) + geom_col(fill = "#1D6E73") + coord_flip() +
+ggplot(planted, aes(reorder(issue_type, count), count)) + geom_col(fill = "#2B80C5") + coord_flip() +
   labs(title = "Planted problems in the messy workbook", x = NULL) + theme_minimal()"""),
 ],
 }
@@ -386,7 +386,7 @@ T2[2] = {
 ("md", AI_BADGE + """**Existing data, new view: mean by district, coloured by province** (same chart as the site's figure)."""),
 ("code", """import pandas as pd, matplotlib.pyplot as plt
 m = df.groupby(["province", "district"], as_index=False)["value"].mean().sort_values("value")
-pal = dict(zip(["Kigali City", "Northern", "Southern", "Eastern", "Western"], ["#1D6E73", "#2B6CA3", "#9C7124", "#AF4A2E", "#5B4B8A"]))
+pal = dict(zip(["Kigali City", "Northern", "Southern", "Eastern", "Western"], ["#2B80C5", "#2B6CA3", "#9C7124", "#AF4A2E", "#5B4B8A"]))
 fig, ax = plt.subplots(figsize=(7, 4))
 ax.barh(m["district"], m["value"], color=m["province"].map(pal))
 for y, v in enumerate(m["value"]): ax.text(v + 0.5, y, f"{v:.1f}", va="center", fontsize=9)
@@ -401,7 +401,7 @@ plt.tight_layout(); plt.show()"""),
 ("code", """library(tidyverse)
 m <- df |> group_by(province, district) |> summarise(value = mean(value), .groups = "drop")
 ggplot(m, aes(reorder(district, value), value, fill = province)) + geom_col() + coord_flip() +
-  scale_fill_manual(values = c("Kigali City" = "#1D6E73", Northern = "#2B6CA3", Southern = "#9C7124", Eastern = "#AF4A2E", Western = "#5B4B8A")) +
+  scale_fill_manual(values = c("Kigali City" = "#2B80C5", Northern = "#2B6CA3", Southern = "#9C7124", Eastern = "#AF4A2E", Western = "#5B4B8A")) +
   labs(title = "Mean value by district (synthetic index)", x = NULL, y = NULL, fill = NULL) + theme_minimal()"""),
 ],
 }
@@ -411,7 +411,7 @@ T2[3] = {
 ("md", AI_BADGE + """**Existing data, new view: provincial trend** with direct labels instead of a legend."""),
 ("code", """import matplotlib.pyplot as plt
 g = df.groupby(["province", "date"], as_index=False)["value"].mean()
-cols = dict(zip(["Kigali City", "Northern", "Southern", "Eastern", "Western"], ["#1D6E73", "#2B6CA3", "#9C7124", "#AF4A2E", "#5B4B8A"]))
+cols = dict(zip(["Kigali City", "Northern", "Southern", "Eastern", "Western"], ["#2B80C5", "#2B6CA3", "#9C7124", "#AF4A2E", "#5B4B8A"]))
 fig, ax = plt.subplots(figsize=(8, 4))
 for p, s in g.groupby("province"):
     ax.plot(s["date"], s["value"], color=cols[p], lw=2)
@@ -457,7 +457,7 @@ insights = [
 print("\\n".join(insights))"""),
 ("code", """fig, axs = plt.subplots(2, 2, figsize=(11, 7))
 x = nat["year"] + (nat["quarter"] - 1) / 4
-axs[0, 0].plot(x, nat["gdp_growth_pct"], color="#1D6E73", label="GDP growth"); axs[0, 0].plot(x, nat["unemployment_rate_pct"], color="#AF4A2E", label="Unemployment")
+axs[0, 0].plot(x, nat["gdp_growth_pct"], color="#2B80C5", label="GDP growth"); axs[0, 0].plot(x, nat["unemployment_rate_pct"], color="#AF4A2E", label="Unemployment")
 axs[0, 0].set_title("Trend"); axs[0, 0].legend(frameon=False)
 im = axs[0, 1].imshow(num.corr(), cmap="RdBu_r", vmin=-1, vmax=1); axs[0, 1].set_title("Correlation")
 axs[0, 1].set_xticks(range(len(num.columns)), [c[:6] for c in num.columns], rotation=45); axs[0, 1].set_yticks(range(len(num.columns)), [c[:6] for c in num.columns])
@@ -488,7 +488,7 @@ nat |> mutate(x = year + (quarter - 1) / 4) |>
 
 T2[6] = {
 "python": [("md", AI_BADGE + """**Natural-language querying, safely.** This module's schema-only / local-execution / summary-only pattern *is* the data-privacy
-principle in code: never input sensitive personal data into public AI systems. Two additions from the ECA framework:
+principle in code: never input sensitive personal data into public AI systems. Two further practices:
 
 - **Version-control prompts.** Keep each prompt in a file under git, with the model name, date and your reviewer's name, and set seeds for any stochastic step.
 - **Multi-step conversations.** Re-send the *schema and the previous aggregate result*, never the rows, when you ask follow-up questions.""")],
@@ -522,8 +522,8 @@ print(rmse.round(3))"""),
 ("code", """ci = fc.conf_int(alpha=0.10)
 fig, ax = plt.subplots(figsize=(8, 4))
 ax.plot(train.index[-24:], train.iloc[-24:], color="black", label="history")
-ax.plot(test.index, fc.predicted_mean, "--", color="#1D6E73", label="ARIMA forecast")
-ax.fill_between(test.index, ci[:, 0], ci[:, 1], color="#1D6E73", alpha=0.18, label="90% interval")
+ax.plot(test.index, fc.predicted_mean, "--", color="#2B80C5", label="ARIMA forecast")
+ax.fill_between(test.index, ci[:, 0], ci[:, 1], color="#2B80C5", alpha=0.18, label="90% interval")
 ax.plot(test.index, test, color="#AF4A2E", label="actual (held out)")
 ax.legend(frameon=False); ax.set_title("Unemployment forecast with 90% interval (synthetic)")
 for s in ("top", "right"): ax.spines[s].set_visible(False)

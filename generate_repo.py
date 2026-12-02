@@ -211,7 +211,7 @@ def house_style(ax, title):
 by_district = df.groupby("district", as_index=False)["value"].mean().sort_values("value")
 
 fig, ax = plt.subplots(figsize=(7, 4))
-sns.barplot(data=by_district, x="value", y="district", ax=ax, color="#1D6E73")
+sns.barplot(data=by_district, x="value", y="district", ax=ax, color="#2B80C5")
 house_style(ax, "Mean value by district")
 plt.tight_layout()
 plt.show()"""
@@ -219,7 +219,7 @@ plt.show()"""
         md("### Small multiples\n\nOne distribution panel per province, the same house style, faceted."),
         code(
 """g = sns.displot(
-    df, x="value", col="province", col_wrap=3, height=2.6, color="#1D6E73"
+    df, x="value", col="province", col_wrap=3, height=2.6, color="#2B80C5"
 )
 g.set_titles("{col_name}")
 g.figure.suptitle("Value distribution by province", y=1.03, fontweight="bold")
@@ -239,14 +239,14 @@ by_district <- df |>
   arrange(value)
 
 ggplot(by_district, aes(x = value, y = fct_reorder(district, value))) +
-  geom_col(fill = "#1D6E73") +
+  geom_col(fill = "#2B80C5") +
   labs(title = "Mean value by district", x = NULL, y = NULL) +
   house_theme"""
         ),
         md("### Small multiples\n\nOne distribution panel per province, the same house style, faceted."),
         code(
 """ggplot(df, aes(x = value)) +
-  geom_histogram(fill = "#1D6E73", bins = 20) +
+  geom_histogram(fill = "#2B80C5", bins = 20) +
   facet_wrap(~ province) +
   labs(title = "Value distribution by province", x = NULL, y = NULL) +
   house_theme"""
@@ -387,7 +387,7 @@ leaflet(merged) |>
         {"level": "Foundational", "bloom": "Understand", "text": "Explain what distinguishes an analytic hub from a static report; sketch a basic architecture and audience-persona wireframe."},
         {"level": "Intermediate", "bloom": "Apply (started)", "text": "Wire a single chart and a single filter into a minimal working app."},
     ],
-    "exercise": "Design brief: a one-page wireframe plus architecture sketch for a regional analytic hub, plus a "
+    "exercise": "Design brief: a one-page wireframe plus architecture sketch for an Economic Commission for Africa analytic hub, plus a "
                 "minimal one-filter, one-chart working prototype. Run `streamlit run apps/streamlit_app.py` or "
                 "`Rscript -e \"shiny::runApp('apps/shiny_app.R')\"` from the repo root to see the finished version.",
     "assessment": "Design brief / structured worksheet, checklist-graded.",
@@ -399,10 +399,10 @@ leaflet(merged) |>
     return frame[frame["province"] == province].sort_values("date")
 
 sample = filter_by_province(df, df["province"].iloc[0])
-sample.plot(x="date", y="value", figsize=(7, 3.5), color="#1D6E73",
+sample.plot(x="date", y="value", figsize=(7, 3.5), color="#2B80C5",
             title=f"Preview: {df['province'].iloc[0]}")"""
         ),
-        md("### The app\n\n```python\n# apps/streamlit_app.py  (excerpt, full file at the repo root)\nimport streamlit as st\nimport pandas as pd\n\nst.set_page_config(page_title=\"Rwanda regional hub\", layout=\"wide\")\ndf = pd.read_csv(\"data/processed/track2_dataset.csv\")\n\nprovince = st.sidebar.selectbox(\"Province\", sorted(df[\"province\"].unique()))\nfiltered = df[df[\"province\"] == province]\n\nst.title(\"Regional analytic hub: prototype\")\nst.line_chart(filtered, x=\"date\", y=\"value\")\n```\n\nRun with `streamlit run apps/streamlit_app.py` from the repo root."),
+        md("### The app\n\n```python\n# apps/streamlit_app.py  (excerpt, full file at the repo root)\nimport streamlit as st\nimport pandas as pd\n\nst.set_page_config(page_title=\"Economic Commission for Africa\", layout=\"wide\")\ndf = pd.read_csv(\"data/processed/track2_dataset.csv\")\n\nprovince = st.sidebar.selectbox(\"Province\", sorted(df[\"province\"].unique()))\nfiltered = df[df[\"province\"] == province]\n\nst.title(\"Economic Commission for Africa analytic hub: prototype\")\nst.line_chart(filtered, x=\"date\", y=\"value\")\n```\n\nRun with `streamlit run apps/streamlit_app.py` from the repo root."),
     ],
     "r": [
         md("### The filter logic the app's callback will run\n\nGiven a province, return the filtered frame the chart draws from. This is the function `apps/shiny_app.R` calls on every dropdown change."),
@@ -413,10 +413,10 @@ sample.plot(x="date", y="value", figsize=(7, 3.5), color="#1D6E73",
 
 sample <- filter_by_province(df, df$province[1])
 ggplot(sample, aes(date, value)) +
-  geom_line(color = "#1D6E73") +
+  geom_line(color = "#2B80C5") +
   labs(title = paste("Preview:", df$province[1]))"""
         ),
-        md("### The app\n\n```r\n# apps/shiny_app.R  (excerpt, full file at the repo root)\nlibrary(shiny)\nlibrary(ggplot2)\n\ndf <- read.csv(\"data/processed/track2_dataset.csv\")\n\nui <- fluidPage(\n  titlePanel(\"Regional analytic hub: prototype\"),\n  sidebarLayout(\n    sidebarPanel(selectInput(\"province\", \"Province\", sort(unique(df$province)))),\n    mainPanel(plotOutput(\"trend\"))\n  )\n)\n\nserver <- function(input, output) {\n  output$trend <- renderPlot({\n    ggplot(subset(df, province == input$province), aes(date, value)) +\n      geom_line(color = \"#1D6E73\")\n  })\n}\n\nshinyApp(ui, server)\n```\n\nRun with `Rscript -e \"shiny::runApp('apps/shiny_app.R')\"` from the repo root."),
+        md("### The app\n\n```r\n# apps/shiny_app.R  (excerpt, full file at the repo root)\nlibrary(shiny)\nlibrary(ggplot2)\n\ndf <- read.csv(\"data/processed/track2_dataset.csv\")\n\nui <- fluidPage(\n  titlePanel(\"Economic Commission for Africa analytic hub: prototype\"),\n  sidebarLayout(\n    sidebarPanel(selectInput(\"province\", \"Province\", sort(unique(df$province)))),\n    mainPanel(plotOutput(\"trend\"))\n  )\n)\n\nserver <- function(input, output) {\n  output$trend <- renderPlot({\n    ggplot(subset(df, province == input$province), aes(date, value)) +\n      geom_line(color = \"#2B80C5\")\n  })\n}\n\nshinyApp(ui, server)\n```\n\nRun with `Rscript -e \"shiny::runApp('apps/shiny_app.R')\"` from the repo root."),
     ],
 },
 {
@@ -521,7 +521,7 @@ forecast = fit.forecast(horizon)
 resid_std = fit.resid.std()
 ci = 1.645 * resid_std  # ~90% band from in-sample residual spread
 
-ax = ts.plot(figsize=(8, 4), label="history", color="#1D6E73")
+ax = ts.plot(figsize=(8, 4), label="history", color="#2B80C5")
 forecast.plot(ax=ax, label="forecast", color="#AF4A2E")
 ax.fill_between(forecast.index, forecast - ci, forecast + ci, color="#AF4A2E", alpha=0.15, label="~90% band")
 ax.legend()

@@ -1,4 +1,6 @@
-# Programme d'apprentissage en ligne des hubs régionaux de l'ONU : parcours 1 et parcours 2
+# Faire progresser l'intégration des données, l'innovation et les capacités en Afrique
+
+**Programme d'apprentissage en ligne de la Commission économique pour l'Afrique de l'ONU : parcours 1 et parcours 2**
 
 [English](README.md) · **Français**
 
@@ -229,5 +231,4 @@ reposent sur la même numérotation pour pointer vers le bon dossier de carnets.
 
 ## Licence
 
-MIT, voir `LICENSE`. Contenu du cours adapté du programme d'apprentissage en ligne des hubs régionaux
-de l'ONU, parcours 1 et 2.
+MIT, voir `LICENSE`.

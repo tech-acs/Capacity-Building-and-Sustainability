@@ -16,7 +16,7 @@ python3 data/make_sample_data.py
 
 **Voie lente (la plus réaliste) :** trois sources brutes désordonnées rapprochées par un véritable
 pipeline d'intégration du parcours 1 (carnets `notebooks/track1/module-01...` jusqu'à `module-09...`),
-ce qui ressemble aux données réelles d'un hub régional avant qu'elles ne soient utilisables :
+ce qui ressemble aux données réelles de la Commission économique pour l'Afrique avant qu'elles ne soient utilisables :
 
 ```bash
 python3 data/make_track1_sources.py

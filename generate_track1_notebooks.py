@@ -78,8 +78,7 @@ RAW_NOTE = md(
 """## Setup
 
 This notebook reads the raw practice files in `../../../data/raw/`, built by
-`data/make_track1_sources.py`: three partner-style exports shaped like a
-real regional hub's source-system landscape (an ERP/financial export, a
+`data/make_track1_sources.py`: three partner-style exports shaped like the Economic Commission for Africa's source-system landscape (an ERP/financial export, a
 survey-platform export, and an HDX-style pull), plus the P-code gazetteer
 used to reconcile them. All four are **synthetic**; see `data/README.md`.
 Run `python3 data/make_track1_sources.py` once from the repo root before
@@ -93,11 +92,11 @@ MODULES = [
 {
     "num": 1, "slug": "01-principles-data-integration", "unit_letter": "A", "week": 1,
     "title": "Principles of data integration & the regional data landscape",
-    "overview": "Before touching a connector or a merge, this module frames why regional hubs need to integrate data from multiple systems at all, and the vocabulary (ETL/ELT, batch/API) used for the rest of the track.",
+    "overview": "Before touching a connector or a merge, this module frames why the Economic Commission for Africa needs to integrate data from multiple systems at all, and the vocabulary (ETL/ELT, batch/API) used for the rest of the track.",
     "objectives": [
-        "Explain why regional hubs need to integrate data from multiple systems.",
+        "Explain why the Economic Commission for Africa needs to integrate data from multiple systems.",
         "Distinguish ETL from ELT, and batch integration from API-based integration.",
-        "Map the source systems a typical regional hub relies on, and recognize the risk of parallel, unreconciled copies of the same data.",
+        "Map the source systems the Economic Commission for Africa typically relies on, and recognize the risk of parallel, unreconciled copies of the same data.",
     ],
     "needs_raw": False,
     "python": [
@@ -105,7 +104,7 @@ MODULES = [
            "- **What data integration is.** Consolidating data from multiple systems, ERP/financial exports, survey "
            "platforms (KoBoToolbox, ODK), partner reports, and UN data portals such as HDX, into a single, "
            "analysis-ready store instead of scattered files.\n"
-           "- **ETL vs. ELT.** Where the transformation happens, and why it matters for a small regional-hub team "
+           "- **ETL vs. ELT.** Where the transformation happens, and why it matters for a small Economic Commission for Africa team "
            "without dedicated data-engineering infrastructure.\n"
            "- **Batch vs. API-based integration.** Periodic file drops and scheduled pulls, versus near-real-time "
            "pulls that depend on source-system uptime and access.\n"
@@ -134,7 +133,7 @@ combined = pd.concat(frames, ignore_index=True)
 combined"""
         ),
         md("### Mapping exercise\n\n"
-           "A typical regional hub's source-system landscape: an ERP/financial system, a survey platform, partner "
+           "The Economic Commission for Africa's source-system landscape: an ERP/financial system, a survey platform, partner "
            "Excel submissions, and HDX/OCHA datasets. This track's own practice data (Module 2 onward) mirrors "
            "exactly this landscape, a finance export, a survey export, and an HDX-style pull."),
     ],
@@ -229,7 +228,7 @@ is shown here rather than executed inline; save it as `api.py` and run it from a
 from fastapi import FastAPI, HTTPException
 import pandas as pd
 
-app = FastAPI(title="Regional Hub Data API", version="1.0")
+app = FastAPI(title="Economic Commission for Africa Data API", version="1.0")
 
 def load_latest():
     return pd.read_csv("../../../data/processed/track2_dataset.csv")
@@ -347,7 +346,7 @@ function(pcode, res) {
            "properly here at the integration stage.\n\n"
            "**IATI (International Aid Transparency Initiative Standard).** An XML-based standard for publishing "
            "development and humanitarian activity data, objectives, financial flows, sectors, and results, used "
-           "by over 1,700 organizations. Relevant to a regional hub tracking donor funding flowing into its "
+           "by over 1,700 organizations. Relevant to the Economic Commission for Africa tracking donor funding flowing into its "
            "region from multiple agencies.\n\n"
            "**SDMX (Statistical Data and Metadata eXchange).** An ISO standard (17369:2013), endorsed by the UN "
            "Statistical Commission in 2008 as the preferred standard for exchanging statistical data and "
@@ -567,7 +566,7 @@ cat("Wrote", nrow(harmonized), "rows (plus 1 HXL tag row) to harmonized_regional
 # the fast baseline described above, filled in by hand.
 metadata_record = {
     "title": "Harmonized Regional Wellbeing Indicator",
-    "creator": "Regional Hub M&E Unit",
+    "creator": "Economic Commission for Africa M&E Unit",
     "subject": ["district wellbeing", "regional monitoring"],
     "description": "Monthly wellbeing indicator by district, harmonized from three partner sources.",
     "date": "2023-01 to 2024-12",
@@ -583,7 +582,7 @@ metadata_record"""
         code(
 """metadata_record <- list(
   title = "Harmonized Regional Wellbeing Indicator",
-  creator = "Regional Hub M&E Unit",
+  creator = "Economic Commission for Africa M&E Unit",
   subject = c("district wellbeing", "regional monitoring"),
   description = "Monthly wellbeing indicator by district, harmonized from three partner sources.",
   date = "2023-01 to 2024-12",
@@ -603,7 +602,7 @@ metadata_record"""
     "overview": "Turns Module 5's concepts into code: an auto-generated data dictionary as a fast starting point, and a lightweight hub-wide catalog entry, both built from the Module 4 harmonized output.",
     "objectives": [
         "Generate a data dictionary programmatically from a dataframe.",
-        "Structure a lightweight dataset catalog for a regional hub.",
+        "Structure a lightweight dataset catalog for the Economic Commission for Africa.",
         "Read HDX's own dataset metadata fields as a worked real-world example.",
     ],
     "needs_raw": False,
@@ -638,7 +637,7 @@ dictionary"""
 """catalog_entry = pd.DataFrame([{
     "title": "Harmonized Regional Wellbeing Indicator", "source": "Partner A/B/C + HDX-style gazetteer",
     "update_frequency": "Monthly", "standard_applied": "HXL, P-codes",
-    "owner": "Regional Hub M&E Unit", "sensitivity": "Internal use only",
+    "owner": "Economic Commission for Africa M&E Unit", "sensitivity": "Internal use only",
 }])
 catalog_entry"""
         ),
@@ -667,7 +666,7 @@ dictionary"""
 """catalog_entry <- tibble(
   title = "Harmonized Regional Wellbeing Indicator", source = "Partner A/B/C + HDX-style gazetteer",
   update_frequency = "Monthly", standard_applied = "HXL, P-codes",
-  owner = "Regional Hub M&E Unit", sensitivity = "Internal use only"
+  owner = "Economic Commission for Africa M&E Unit", sensitivity = "Internal use only"
 )
 catalog_entry"""
         ),
@@ -823,7 +822,7 @@ write_csv(get_data_extracts(agent, 1), "../../../data/processed/validation_failu
            "script makes it re-runnable and reviewable.\n"
            "- Mapping pipeline stages to the modules already completed: **ingest** (Module 2) -> **standardize** "
            "(Module 4) -> **validate** (Module 8) -> **document** (Module 6) -> **publish** a versioned output.\n"
-           "- Lightweight orchestration appropriate to a regional hub's scale: a single scheduled script with a "
+           "- Lightweight orchestration appropriate to the Economic Commission for Africa's scale: a single scheduled script with a "
            "run log is usually enough.\n"
            "- Basic data versioning: dated output filenames so a bad refresh can be identified and rolled back "
            "rather than silently overwriting the last good version."),
@@ -1026,7 +1025,7 @@ cat("\\nPublished", nrow(published), "rows to data/processed/track2_dataset.csv\
         {"source": "Partner C HDX-style pull", "license": "CC-BY (attribution required on redistribution)"},
     ],
     "sensitive_fields": "None at district-month aggregation level; would need review if disaggregated below district.",
-    "accountable_owner": "Regional Hub M&E Unit lead",
+    "accountable_owner": "Economic Commission for Africa M&E Unit lead",
     "credential_location": "Referenced via environment variable HUB_DB_CREDENTIALS, not hardcoded, see environment/",
     "review_date": "Quarterly, aligned with the pipeline's refresh cadence",
 }
@@ -1044,7 +1043,7 @@ governance_note"""
     list(source = "Partner C HDX-style pull", license = "CC-BY (attribution required on redistribution)")
   ),
   sensitive_fields = "None at district-month aggregation level; would need review if disaggregated below district.",
-  accountable_owner = "Regional Hub M&E Unit lead",
+  accountable_owner = "Economic Commission for Africa M&E Unit lead",
   credential_location = "Referenced via environment variable HUB_DB_CREDENTIALS, not hardcoded",
   review_date = "Quarterly, aligned with the pipeline's refresh cadence"
 )
