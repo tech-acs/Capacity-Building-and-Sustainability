@@ -1572,7 +1572,7 @@ document.getElementById("themeToggle").addEventListener("click", function(){
    notebook, app, and the data generator. Edit REPO.owner once,
    after pushing, to point these links at the real repo.
    ============================================================ */
-var REPO = { owner:"tech-acs", name:"Capacity-Building-and-Sustainability", branch:"main" };
+var REPO = { owner:"tech-acs", name:"Capacity-Building-and-Sustainability", branch:"master" };
 function repoUrl(){ return "https://github.com/"+REPO.owner+"/"+REPO.name; }
 function githubUrl(path){ return repoUrl()+"/blob/"+REPO.branch+"/"+path; }
 function colabUrl(path){ return "https://colab.research.google.com/github/"+REPO.owner+"/"+REPO.name+"/blob/"+REPO.branch+"/"+path; }

@@ -102,7 +102,7 @@ reference.
 1. Push this repo to `github.com/tech-acs/Capacity-Building-and-Sustainability`
    (already the repo this checkout points at, no URL edits needed).
 2. In **Settings → Pages**, set *Source* to **Deploy from a branch**, branch
-   **main**, folder **`/docs`**. Save.
+   **master**, folder **`/docs`**. Save.
 3. GitHub builds the site at
    `https://tech-acs.github.io/Capacity-Building-and-Sustainability/` within
    a minute or two.

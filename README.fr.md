@@ -105,7 +105,7 @@ tableaux de paquets requis et une référence de la structure du projet.
 1. Poussez ce dépôt vers `github.com/tech-acs/Capacity-Building-and-Sustainability` (c'est déjà le
    dépôt vers lequel pointe cette copie, aucune modification d'URL n'est nécessaire).
 2. Dans **Settings → Pages**, réglez *Source* sur **Deploy from a branch**, la branche sur
-   **main** et le dossier sur **`/docs`**. Enregistrez.
+   **master** et le dossier sur **`/docs`**. Enregistrez.
 3. GitHub construit le site à l'adresse
    `https://tech-acs.github.io/Capacity-Building-and-Sustainability/` en une minute ou deux.
 
